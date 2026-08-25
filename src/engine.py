@@ -1,271 +1,202 @@
-# Ame-Artificielle/src/engine.py
+"""Soul Causal Engine.
+
+The engine evaluates an immutable SoulSnapshot against a stimulus. It does not learn from
+or mutate the snapshot during a conversation. Biographical evolution is represented by a
+separate, explicitly authored snapshot.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Mapping, Optional, Sequence
 
-
-TraitVector = Dict[str, float]
+from .activation import ActivationConfig, run_activation
+from .models import ReactionState, SoulEdge, SoulGraph, SoulNode, SoulSnapshot, Stimulus
+from .projections import project_traits
+from .renderer import render_reaction
+from .soul_graph import make_edge_id, make_graph, make_node_id, make_snapshot
 
 
 @dataclass(frozen=True)
 class EngineConfig:
-    """
-    Core runtime configuration.
+    max_steps: int = 5
+    activation_threshold: float = 0.08
+    entry_threshold: float = 0.18
+    default_decay: float = 0.82
+    max_entry_nodes: int = 12
+    max_active_nodes: int = 128
+    include_hypothesized: bool = True
 
-    Notes:
-    - inversion_enabled: applies the "Pythagorean inverted" mapping (9->1, 8->2, ..., 1->9; 0 stays 0)
-      AFTER standard reduction (see numerology.py).
-    - axis_default: initial position on the 1..9 axis used for interpolation/dynamics.
-    """
-    inversion_enabled: bool = True
-    axis_default: int = 5  # neutral midpoint
-    memory_max_turns: int = 12
+    # Rendering is downstream from the psycho-causal calculation.
+    render_text: bool = True
+    include_affect_in_debug_text: bool = False
 
-    # Style sliders (0..1), can be overridden per-call
-    tone: float = 0.5
-    humor: float = 0.2
-    complexity: float = 0.5
+    # Application safety is downstream and external to personality.
+    safety_enabled: bool = True
+    safety_threshold: float = 0.65
 
-    # Ethics / safety knobs (placeholder)
-    ethics_enabled: bool = True
-    ethics_threshold: float = 0.65
+    def activation_config(self) -> ActivationConfig:
+        return ActivationConfig(
+            max_steps=self.max_steps,
+            activation_threshold=self.activation_threshold,
+            entry_threshold=self.entry_threshold,
+            default_decay=self.default_decay,
+            max_entry_nodes=self.max_entry_nodes,
+            max_active_nodes=self.max_active_nodes,
+            include_hypothesized=self.include_hypothesized,
+        )
 
 
-@dataclass
-class SoulState:
-    """
-    Runtime state (profile + dynamics).
-    """
-    # Stable-ish personality
-    trait_vector: TraitVector = field(default_factory=dict)
-    digit_archetype: Optional[int] = None  # 0..9, after reduction (+ inversion if enabled)
-
-    # Dynamics
-    axis_position: int = 5  # 1..9
-    mood: Optional[int] = None  # optional 2..8 (intermediate spectrum)
-
-    # Memory (short)
-    memory: List[Dict[str, Any]] = field(default_factory=list)
-
-    # Last debug
-    last_trace: Dict[str, Any] = field(default_factory=dict)
+# Compatibility name: the old mutable SoulState no longer exists.
+SoulState = SoulSnapshot
 
 
 class ArtificialSoulEngine:
-    """
-    Minimal orchestration layer:
-      numerology -> ontology -> interpolation -> ethics -> response assembly
+    """Orchestrates semantic anchoring, causal activation, affect and reaction derivation."""
 
-    This file intentionally keeps the implementation shallow:
-    - numerology.py owns the signature derivation + reductions + inversion rules
-    - ontology.py owns digit->semantics + digit->trait projection
-    - interpolation.py owns axis/mood interpolation shaping
-    - ethics.py owns gating/mediation
-    """
-
-    def __init__(self, *, config: Optional[EngineConfig] = None) -> None:
+    def __init__(self, config: Optional[EngineConfig] = None) -> None:
         self.config = config or EngineConfig()
 
-        # Lazy imports to keep module boundaries simple
-        from . import numerology as _numerology
-        from . import ontology as _ontology
-        from . import interpolation as _interpolation
-        from . import ethics as _ethics
-
-        self._numerology = _numerology
-        self._ontology = _ontology
-        self._interpolation = _interpolation
-        self._ethics = _ethics
-
-    # ----------------------------
-    # Profile construction
-    # ----------------------------
-    def build_state_from_identity(
-        self,
-        *,
-        identity: Dict[str, Any],
-        axis_position: Optional[int] = None,
-    ) -> SoulState:
-        """
-        identity: flexible payload (name/date/etc.). numerology.py decides what it supports.
-
-        Returns a SoulState with:
-        - digit_archetype set
-        - trait_vector computed
-        - axis_position set
-        """
-        # 1) Build signature + reduce
-        signature = self._numerology.compute_signature(identity)
-        reduced = self._numerology.reduce_signature(signature)
-
-        # 2) Archetype digit (optionally inverted)
-        digit_archetype = reduced.get("core_digit")
-        if digit_archetype is None:
-            raise ValueError("numerology.reduce_signature() must return reduced['core_digit'] (0..9).")
-
-        if self.config.inversion_enabled:
-            digit_archetype = self._numerology.invert_digit(digit_archetype)
-
-        # 3) Traits from ontology
-        trait_vector = self._ontology.digit_to_traits(digit_archetype)
-
-        # 4) Initialize state
-        state = SoulState(
-            trait_vector=trait_vector,
-            digit_archetype=digit_archetype,
-            axis_position=axis_position if axis_position is not None else self._clamp_axis(self.config.axis_default),
-            mood=None,
-            memory=[],
-            last_trace={
-                "signature": signature,
-                "reduced": reduced,
-                "digit_archetype": digit_archetype,
-                "inversion_enabled": self.config.inversion_enabled,
-            },
-        )
-        return state
-
-    # ----------------------------
-    # Reaction / simulation
-    # ----------------------------
     def react(
         self,
         *,
-        state: SoulState,
-        stimulus: str,
-        sliders: Optional[Dict[str, float]] = None,
-        context: Optional[Dict[str, Any]] = None,
+        snapshot: SoulSnapshot | None = None,
+        state: SoulSnapshot | None = None,
+        stimulus: Stimulus | str | Mapping[str, Any],
+        context: Optional[Mapping[str, Any]] = None,
+        render: Optional[bool] = None,
+        apply_safety: Optional[bool] = None,
+        style: Optional[Mapping[str, Any]] = None,
+        sliders: Optional[Mapping[str, float]] = None,
     ) -> Dict[str, Any]:
+        """Evaluate a stimulus without mutating the snapshot.
+
+        ``state`` remains accepted as a compatibility alias for ``snapshot``.
+        ``sliders`` remains accepted but is treated only as renderer style metadata.
         """
-        Produces a structured response:
-          {
-            "text": ...,
-            "axis_position": ...,
-            "mood": ...,
-            "trace": {...},
-            "ethics": {...}
-          }
-        """
-        if context is None:
-            context = {}
+        snap = snapshot or state
+        if snap is None:
+            raise TypeError("react() requires snapshot=SoulSnapshot")
+        if not isinstance(snap, SoulSnapshot):
+            raise TypeError("snapshot must be a SoulSnapshot")
 
-        # Merge sliders (per-call overrides)
-        tone = self._pick_slider(sliders, "tone", self.config.tone)
-        humor = self._pick_slider(sliders, "humor", self.config.humor)
-        complexity = self._pick_slider(sliders, "complexity", self.config.complexity)
+        before = snap.to_dict()
+        stim = Stimulus.coerce(stimulus, context=context)
+        reaction = run_activation(snap, stim, self.config.activation_config())
+        after = snap.to_dict()
+        if before != after:
+            raise RuntimeError("SoulSnapshot mutated during react(); this violates the engine contract")
 
-        # 1) Update dynamics (axis/mood) from stimulus
-        axis_next, mood_next, dyn_trace = self._interpolation.update_dynamics(
-            axis_position=state.axis_position,
-            trait_vector=state.trait_vector,
-            stimulus=stimulus,
-            context=context,
-        )
+        style_data: Dict[str, Any] = dict(style or {})
+        if sliders:
+            style_data["legacy_sliders"] = dict(sliders)
+        style_data.setdefault("include_affect", self.config.include_affect_in_debug_text)
 
-        # 2) Generate a draft response (simple, deterministic placeholder)
-        draft = self._compose_response_text(
-            trait_vector=state.trait_vector,
-            axis_position=axis_next,
-            mood=mood_next,
-            stimulus=stimulus,
-            tone=tone,
-            humor=humor,
-            complexity=complexity,
-        )
+        should_render = self.config.render_text if render is None else bool(render)
+        text = render_reaction(reaction, snapshot=snap, stimulus_text=stim.text, style=style_data) if should_render else ""
 
-        # 3) Ethics mediation (optional)
-        ethics_info = {"enabled": self.config.ethics_enabled, "action": "none", "score": None}
-        final_text = draft
-        if self.config.ethics_enabled:
-            final_text, ethics_info = self._ethics.mediate(
-                text=draft,
-                stimulus=stimulus,
-                trait_vector=state.trait_vector,
-                threshold=self.config.ethics_threshold,
-                context=context,
+        safety_info = {"enabled": False, "score": None, "action": "none", "notes": "External safety disabled."}
+        should_apply_safety = self.config.safety_enabled if apply_safety is None else bool(apply_safety)
+        if should_apply_safety and text:
+            from . import safety
+            text, safety_info = safety.mediate(
+                text=text,
+                stimulus=stim.text,
+                threshold=self.config.safety_threshold,
+                context=stim.context,
             )
 
-        # 4) Commit state updates + memory
-        state.axis_position = axis_next
-        state.mood = mood_next
-        self._push_memory(state, stimulus=stimulus, response=final_text)
-
-        # 5) Trace
-        trace = {
-            "digit_archetype": state.digit_archetype,
-            "axis_position_before": state.last_trace.get("axis_position", None),
-            "axis_position_after": axis_next,
-            "mood": mood_next,
-            "sliders": {"tone": tone, "humor": humor, "complexity": complexity},
-            "dynamics": dyn_trace,
-        }
-        state.last_trace = {**state.last_trace, "axis_position": axis_next, "mood": mood_next, "react_trace": trace}
-
         return {
-            "text": final_text,
-            "axis_position": axis_next,
-            "mood": mood_next,
-            "trace": trace,
-            "ethics": ethics_info,
+            "text": text,
+            "reaction_state": reaction.to_dict(),
+            "trace": reaction.to_dict()["trace"],
+            "safety": safety_info,
+            "snapshot_id": snap.snapshot_id,
+            "snapshot_unchanged": before == after,
         }
 
-    # ----------------------------
-    # Internals
-    # ----------------------------
-    def _compose_response_text(
+    def build_snapshot(
         self,
         *,
-        trait_vector: TraitVector,
-        axis_position: int,
-        mood: Optional[int],
-        stimulus: str,
-        tone: float,
-        humor: float,
-        complexity: float,
-    ) -> str:
+        person_id: str,
+        nodes: Sequence[SoulNode | Mapping[str, Any]],
+        edges: Sequence[SoulEdge | Mapping[str, Any]],
+        valid_during: Mapping[str, Any] | None = None,
+        source_snapshot_ref: str | None = None,
+        metadata: Mapping[str, Any] | None = None,
+    ) -> SoulSnapshot:
+        ns = tuple(n if isinstance(n, SoulNode) else SoulNode.from_dict(n) for n in nodes)
+        es = tuple(e if isinstance(e, SoulEdge) else SoulEdge.from_dict(e) for e in edges)
+        graph = make_graph(ns, es)
+        return make_snapshot(
+            person_id=person_id,
+            graph=graph,
+            valid_during=valid_during,
+            source_snapshot_ref=source_snapshot_ref,
+            metadata=metadata,
+        )
+
+    def build_state_from_identity(
+        self,
+        *,
+        identity: Mapping[str, Any],
+        axis_position: Optional[int] = None,
+    ) -> SoulSnapshot:
+        """Legacy-compatible numerology builder.
+
+        Numerology now creates *hypothesized disposition nodes*. It no longer defines the
+        personality or a mutable runtime state. ``axis_position`` is retained only as metadata.
         """
-        Placeholder generator.
-        Replace with your actual generation stack (LLM or templates) in a higher layer.
-        """
-        # Extract a few dominant traits (by absolute weight)
-        top_traits = sorted(trait_vector.items(), key=lambda kv: abs(kv[1]), reverse=True)[:5]
-        traits_str = ", ".join([f"{k}:{v:+.2f}" for k, v in top_traits]) if top_traits else "none"
+        from .numerology import NumerologyConfig, build_signature
 
-        # Simple axis shading
-        axis_style = self._interpolation.axis_descriptor(axis_position)
+        name = identity.get("name")
+        dob = identity.get("dob") or identity.get("date_of_birth")
+        signature = build_signature(name=name, dob=dob, cfg=NumerologyConfig(apply_inversion=True))
+        if not signature:
+            raise ValueError("identity must contain at least name or dob/date_of_birth")
 
-        # Light formatting choices based on sliders (still deterministic)
-        prefix = "Réponse" if tone >= 0.5 else "Note"
-        if humor >= 0.66:
-            prefix += " (léger)"
-        if complexity >= 0.66:
-            detail = f"\n\nContexte interne: axis={axis_position} ({axis_style}), mood={mood}, traits=[{traits_str}]"
-        else:
-            detail = ""
+        person_id = str(identity.get("person_id") or make_node_id(str(name or dob), prefix="person"))
+        person_node = SoulNode(person_id, "Person", label=str(name or person_id), origin="unknown")
+        nodes = [person_node]
+        edges = []
 
-        return f"{prefix}: {self._interpolation.shape_text(stimulus=stimulus, axis_position=axis_position)}{detail}"
+        for key in sorted(signature):
+            values = signature[key]
+            digit = values.get("inverted", values.get("pythagorean"))
+            if digit is None:
+                continue
+            node_id = f"soul:hypothesis:numerology:{key}:{digit}"
+            node = SoulNode(
+                node_id=node_id,
+                node_type="Disposition",
+                label=f"Numerology {key} {digit}",
+                description="Symbolic disposition proposal; not an observed psychological fact.",
+                origin="hypothesized_innate",
+                properties={
+                    "source_model": "numerology",
+                    "signature_component": key,
+                    "digit": digit,
+                    "raw": values,
+                    "epistemic_certainty": "speculative",
+                    "axis_projection": axis_position,
+                },
+            )
+            nodes.append(node)
+            edges.append(SoulEdge(
+                edge_id=make_edge_id(person_id, "has_hypothesized_disposition", node_id),
+                source=person_id,
+                predicate="related_to",
+                target=node_id,
+                qualifiers={"source_model": "numerology", "strength": 1.0},
+            ))
 
-    def _push_memory(self, state: SoulState, *, stimulus: str, response: str) -> None:
-        state.memory.append({"stimulus": stimulus, "response": response})
-        if len(state.memory) > self.config.memory_max_turns:
-            # drop oldest
-            state.memory = state.memory[-self.config.memory_max_turns :]
+        graph = make_graph(nodes, edges, metadata={"source_model": "numerology"})
+        return make_snapshot(
+            person_id=person_id,
+            graph=graph,
+            valid_during={"label": identity.get("age") or identity.get("valid_during") or "unspecified"},
+            metadata={"numerology_signature": signature, "legacy_axis_position": axis_position},
+        )
 
     @staticmethod
-    def _pick_slider(sliders: Optional[Dict[str, float]], key: str, default: float) -> float:
-        if not sliders or key not in sliders:
-            return ArtificialSoulEngine._clamp01(default)
-        return ArtificialSoulEngine._clamp01(sliders[key])
-
-    @staticmethod
-    def _clamp_axis(x: int) -> int:
-        return max(1, min(9, int(x)))
-
-    @staticmethod
-    def _clamp01(x: float) -> float:
-        try:
-            xf = float(x)
-        except Exception:
-            return 0.5
-        return max(0.0, min(1.0, xf))
+    def project_trait_vector(snapshot: SoulSnapshot) -> Dict[str, float]:
+        return project_traits(snapshot.graph)

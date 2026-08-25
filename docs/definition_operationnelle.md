@@ -1,83 +1,178 @@
-# Definition opérationnelle — Âme Artificielle (ASE)
+# Définition opérationnelle — Âme Artificielle
 
-## 1) But
-Définir **ce que le système appelle “âme”** d’une manière **implémentable** et **testable** : une représentation interne (traits + état) et une dynamique de réaction cohérente.
+## 1. But
 
-Ce document fixe les définitions minimales; les détails de calcul sont dans `docs/numerology_pipeline.md` et la sémantique 0–9 dans `data/pi_ontology.json`.
+Définir une représentation implémentable, testable et traçable d’une personnalité sans prétendre créer une âme réelle.
 
-## 2) Définition minimale
-**Âme (dans ASE) = Profil + Dynamique**
+La définition opérationnelle est :
 
-- **Profil (stable)** : un **vecteur de traits** (ex. compassion, discipline, curiosité, dominance, etc.) dérivé d’une **signature numérique**.
-- **Dynamique (variable)** : un **état courant** sur l’axe 1–9 + une mémoire courte + des règles de réaction.
+```text
+Âme Artificielle = Soul Snapshot + moteur d’activation
+```
 
-Le projet pose un **réductionnisme numérique 0–9** et une **matrice d’interpolation** avec :
-- 1 = intellect / unité cognitive
-- 2–8 = zone d’interpolation (émotions, mythes, événements)
-- 9 = instinct / fondation :contentReference[oaicite:0]{index=0}
+Le snapshot contient la structure persistante. Le moteur calcule un état transitoire à partir d’un stimulus.
 
-## 3) Concepts et objets (terminologie)
-### 3.1 Signature numérique
-Ensemble ordonné de nombres (ex. chemin de vie, expression, etc.) calculé via la pipeline numérologique.
+---
 
-**Inversion (si activée)** : numérologie pythagoricienne “miroir” où 9→1, 8→2, …, 1→9, avec 5 invariant. Les dualités (9/1, 8/2, 7/3, 6/4) et 5 pivot sont considérées comme une symétrie structurelle. :contentReference[oaicite:1]{index=1}
+## 2. Modèle minimal
 
-### 3.2 Digit d’archétype vs digit d’axe (séparation obligatoire)
-Pour éviter une collision de sens :
+### Soul Basis
+Vocabulaire commun des types de nœuds, relations et règles d’interprétation.
 
-- **digit_archetype** : index symbolique/ontologique (traits) basé sur la numérologie (et possiblement inversé).
-- **digit_axis** : position sur l’axe 1–9 de la matrice (cognitif ↔ instinctif) utilisée pour l’interpolation des réponses. :contentReference[oaicite:2]{index=2}
+### Soul Snapshot
+Graphe psycho-causal immuable d’un sujet pendant une période.
 
-### 3.3 Ontologie 0–9
-`data/pi_ontology.json` contient la matière sémantique “multi-traditions” par chiffre, utilisée pour projeter vers un espace de traits. :contentReference[oaicite:3]{index=3}
+### Activation Graph
+Sous-graphe temporaire produit pour une interaction.
 
-> Contrôle qualité : le chiffre 2 est actuellement signalé manquant dans la base source; cela doit être corrigé avant de considérer le système complet. :contentReference[oaicite:4]{index=4}
+### Reaction
+Sortie structurée dérivée de l’activation.
 
-### 3.4 Vecteur de traits (TraitVector)
-Représentation numérique normalisée (ex. dictionnaire `{trait: poids}` ou vecteur dense).
-- Range recommandé : [-1, 1] ou [0, 1]
-- Origine : projection de (digit_archetype + contexte) → traits
+---
 
-### 3.5 État interne (SoulState)
-- `trait_vector` (stable ou lentement variant)
-- `axis_position` (1..9, variable)
-- `mood` / `spectre_2_8` (facultatif, variable)
-- `memory_short` (résumé contextuel)
-- `constraints` (éthique, style, limites)
+## 3. Invariants
 
-## 4) Fonction de réaction (ce que “simuler” veut dire)
-ASE doit fournir une fonction :
+1. **Pas d’auto-update de personnalité** : `react()` ne modifie pas le Soul Snapshot.
+2. **Les émotions présentes sont transitoires** : elles appartiennent à l’Activation Graph sauf justification explicite contraire.
+3. **Les traits sont dérivés** : un `TraitVector` est une projection du graphe.
+4. **La sécurité est externe** : elle ne fait pas partie de la causalité de l’âme.
+5. **Les hypothèses symboliques restent identifiables** : numérologie et natal chart ne sont pas fusionnés silencieusement avec les observations.
+6. **La provenance est conservée** : chaque assertion importante doit pouvoir être reliée à une source ou à une méthode de dérivation.
+7. **Force psychologique ≠ certitude épistémique**.
 
-`react(state, stimulus) -> response`
+---
 
-où `response` respecte :
-- la cohérence avec `trait_vector`
-- la modulation via `axis_position` (plus intellectuel vs plus instinctif)
-- les modules du moteur : sliders de ton/humour/complexité, méta-cognition, gouvernance éthique :contentReference[oaicite:5]{index=5}
+## 4. Graphe psycho-causal
 
-## 5) Entrées / Sorties
-### Entrées minimales
-- Données pour calculer la signature (date/nom, etc.) OU données astro/natal chart (option).
-- Paramètres de style (sliders).
-- Stimulus (question / situation).
+Un snapshot est un graphe dirigé, typé et potentiellement cyclique.
 
-### Sorties minimales
-- Réponse textuelle (ou action).
-- Optionnel : trace interne (debug) : `digit_archetype`, `axis_position`, principaux traits activés.
+Nœuds minimaux :
 
-## 6) Non-objectifs (pour garder le scope contrôlé)
-- Prouver “l’existence” d’une âme métaphysique.
-- Remplacer un modèle psychométrique standard.
-- Inférer des diagnostics médicaux/psychiatriques.
+```text
+Disposition
+Belief
+Association
+Value
+Need
+Attachment
+Memory
+Concept
+InterpretationPattern
+CognitiveBias
+IntellectualRule
+AffectiveTendency
+ReactionPattern
+Event
+Context
+Person
+Group
+```
 
-## 7) Critères de réussite (MVP)
-- **Cohérence intra-persona** : mêmes entrées → réponses alignées (répétabilité qualitative).
-- **Contraste inter-persona** : signatures différentes → styles/réactions observablement différents.
-- **Validation expérimentale** : protocole type McCormick (association en aveugle profils/cartes) défini et exécutable. :contentReference[oaicite:6]{index=6}
+Relations minimales :
 
-## 8) Liens vers les autres docs
-- `docs/numerology_pipeline.md` : calculs, réductions, inversion.
-- `docs/traits_schema.md` : liste de traits + tables de projection.
-- `docs/interpolation_axis.md` : dynamique 1–9 et interpolation 2–8.
-- `docs/engine_spec.md` : modules (sliders, méta-cognition, éthique) et API.
-- `docs/validation_protocol.md` : métriques, baselines, plan d’expérience.
+```text
+activates
+inhibits
+reinforces
+weakens
+predisposes_to
+contributes_to
+interprets_as
+contradicts
+confirms
+generalizes_to
+formed_by
+revised_by
+supersedes
+```
+
+Voir `docs/soul_graph_schema.md`.
+
+---
+
+## 5. Âme, intellect, personnalité
+
+- **Âme** : organisation profonde des dispositions et rapports.
+- **Intellect** : mécanismes de perception, raisonnement, croyance explicite et réévaluation.
+- **Personnalité** : manifestation observable de l’âme et de l’intellect dans une histoire et un contexte.
+
+Cette séparation est conceptuelle : les deux familles de mécanismes peuvent être représentées dans un même graphe avec des types distincts.
+
+---
+
+## 6. Temps
+
+Un snapshot porte :
+
+```text
+person_id
+snapshot_id
+valid_during
+source_snapshot_ref (optionnel)
+```
+
+Un nouveau snapshot est produit lorsqu’on veut représenter un état ultérieur de la personne.
+
+Les causes proposées du changement sont stockées comme assertions biographiques, pas seulement comme métadonnées de version.
+
+---
+
+## 7. Entrées
+
+Entrées possibles pour construire un snapshot :
+
+- biographie ;
+- témoignages ;
+- écrits ou paroles de la personne ;
+- observations structurées ;
+- données psychométriques ;
+- numérologie — couche hypothétique ;
+- carte du ciel — couche hypothétique ;
+- règles éditoriales explicites.
+
+Le moteur de réaction reçoit ensuite :
+
+```text
+snapshot + stimulus + contexte
+```
+
+---
+
+## 8. Sorties
+
+Le moteur devrait produire une structure avant le texte :
+
+```json
+{
+  "interpretation": [],
+  "active_nodes": [],
+  "active_paths": [],
+  "affective_state": {},
+  "intentions": [],
+  "reaction_tendencies": [],
+  "trace": {}
+}
+```
+
+Le texte est une représentation de cette structure.
+
+---
+
+## 9. Non-objectifs
+
+- prouver une âme métaphysique ;
+- déclarer qu’un système ressent une émotion parce qu’il en reproduit la dynamique ;
+- diagnostiquer une personne ;
+- faire de l’astrologie ou de la numérologie une vérité par convention ;
+- permettre à une conversation fictive de réécrire automatiquement un modèle biographique.
+
+---
+
+## 10. Critères de réussite
+
+- **cohérence intra-snapshot** ;
+- **contraste inter-personnes** ;
+- **contraste intra-personne entre âges**, lorsque documenté ;
+- **traçabilité des réactions** vers les mécanismes du graphe ;
+- **reproductibilité** avec mêmes données et même configuration ;
+- **validation séparée des hypothèses symboliques**.

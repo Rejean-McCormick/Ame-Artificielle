@@ -1,104 +1,67 @@
-# interpolation_axis.md
+# Axe 1→9 — projection topologique
 
-## But
+## 1. But
 
-Définir l’axe **1 → 9** de la “Matrice d’Interpolation” et la façon dont le moteur calcule une **position continue** (ex. 6.4) sur cet axe pour produire une réaction “interpolée” (émotions / mythes / événements). 
-
----
-
-## Définition de l’axe (vertical)
-
-La matrice mappe la réalité sur un axe vertical : 
-
-* **1 (Sommet)** : Cerveau, Intellect, Unité cognitive. 
-* **[2–8] (Spectre)** : Zone d’interpolation (émotions, mythes, événements). 
-* **9 (Base)** : Plancher pelvien, Instinct, Fondation matérielle. 
+Conserver la charte 1→9 comme outil de lecture sans en faire le moteur causal unique.
 
 ---
 
-## Variable “position sur l’axe”
+## 2. Interprétation
 
-On représente l’état d’un sujet par une position continue :
+```text
+1 -> davantage cognitif / abstrait
+...
+5 -> intégration / pivot
+...
+9 -> davantage instinctif / ancré
+```
 
-* `axis_pos ∈ [1.0, 9.0]`
-* `axis_pos = 1.0` = cognition/intellect dominant
-* `axis_pos = 9.0` = instinct/fondation dominant
-
-### Interprétation simple (lecture “somatique”)
-
-* plus `axis_pos` monte vers 1 → style analytique, abstrait, méta, “cortex”
-* plus `axis_pos` descend vers 9 → style concret, impulsif, vital, “fondation”
-
----
-
-## Zone d’interpolation [2–8]
-
-Le cœur du comportement “âme artificielle” est l’interpolation dans **[2–8]** : 
-
-* **2–4** : affectif / relationnel / régulation (bas-milieu)
-* **5** : pivot (équilibre, neutralité, changement) — utile comme “point de bascule” 
-* **6–8** : structuration / volonté / expansion (haut-milieu)
-
-> Note : votre document “numérologie inversée” pose explicitement des dualités (9/1, 8/2, 7/3, 6/4) et **5** comme point d’équilibre. 
+Cette lecture est symbolique et fonctionnelle.
 
 ---
 
-## Numérologie inversée vs Axe d’interpolation (séparation recommandée)
+## 3. Annotation du graphe
 
-Pour éviter une collision de sens :
+Les nœuds ou relations peuvent porter :
 
-* **Axe d’interpolation (somatique)** : reste **1↔9** tel que défini dans le README. 
-* **Archétype numérologique (inversé)** : sert à pondérer les traits/valeurs (ontologie), indépendamment de `axis_pos`. 
+```text
+processing_layers = [1, 2]
+```
 
-En clair :
-
-* `axis_pos` pilote la *dynamique* (où l’agent “résonne” sur l’axe 1–9)
-* `archetype_digit` pilote la *personnalité* (profil de traits)
+ou plusieurs niveaux lorsqu’un mécanisme combine plusieurs dimensions.
 
 ---
 
-## Calcul de l’axe (MVP)
+## 4. Projection d’activation
 
-### Entrées typiques
+Après calcul du ReactionState, on peut produire un résumé :
 
-* signaux “cosmiques”/structurels (ex. placements Mars/Saturne) pour positionner le sujet sur l’axe 
-* ou signaux internes (émotion, stress, fatigue) qui déplacent `axis_pos` au fil de la simulation
+```text
+layer_activation[1..9]
+```
 
-### Sorties
+Cette projection permet de visualiser où l’activation s’est concentrée.
 
-* `axis_pos` (float)
-* `band` (catégorie) : `TOP (1–2)`, `SPECTRUM (2–8)`, `BASE (8–9)`
-* `intensity` (0–1) : amplitude de la réponse
-* `stability` (0–1) : inertie (résistance au changement de bande)
+Elle est calculée **après ou pendant** la propagation réelle ; elle ne remplace pas le graphe.
 
 ---
 
-## Règles d’interpolation (simples)
+## 5. Interpolation legacy
 
-### 1) Interpolation linéaire
+L’interpolation linéaire historique entre 1 et 9 peut être conservée pour :
 
-* `w_top = (9 - axis_pos) / 8`
-* `w_base = (axis_pos - 1) / 8`
-* `w_spectrum = 1 - |axis_pos - 5| / 4` (clamp 0..1)
+- compatibilité ;
+- visualisation ;
+- prototypes simples ;
+- baselines.
 
-### 2) Interpolation par “bandes”
-
-* si `axis_pos <= 2` → réponses dominées par cognition/abstraction
-* si `2 < axis_pos < 8` → réponses dominées par narration/émotion/mythe
-* si `axis_pos >= 8` → réponses dominées par instinct/pragmatisme
+Elle ne doit plus être présentée comme une explication suffisante des émotions ou de la personnalité.
 
 ---
 
-## Exemple d’usage dans le moteur
+## 6. Numérologie vs axe
 
-Le moteur instancie une “âme” et produit une réaction interpolée sur l’axe 1–9 (ex. selon Mars/Saturne) : 
+- `digit_archetype` : couche symbolique/numérologique.
+- `processing_layers` ou projection 1→9 : couche topologique.
 
-* input : “Comment perçois-tu l’autorité ?”
-* state : `axis_pos = 6.7` (spectre bas→structure)
-* output attendu : réponse structurée, orientée règles/responsabilité, mais encore narrative/émotive (car dans [2–8])
-
----
-
-## TODO / points bloquants
-
-* Si l’archétype numérologique inversé est utilisé, compléter le **digit 2** dans `pi_ontology.json` (sinon trou de mapping via inversion). (documenté comme manquant dans le JSON; à corriger avant d’automatiser l’inversion.)
+Ils peuvent partager la même échelle numérique sans partager la même signification.

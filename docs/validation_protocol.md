@@ -1,110 +1,169 @@
-# Validation Protocol — Protocole McCormick (ASE)
+# Validation Protocol — Âme Artificielle
 
-## 1) Objectif
-Valider expérimentalement (et statistiquement) l’hypothèse suivante :
-> Une IA, en aveugle, peut associer une carte du ciel anonymisée à un profil de personnalité correspondant, au-delà du hasard.
+## 1. Principe
 
-## 2) Hypothèses
-- **H0 (nulle)** : la performance du système n’est pas meilleure qu’un tirage au hasard (ou qu’un baseline simple).
-- **H1 (alternative)** : la performance est significativement supérieure au hasard.
+La validation doit séparer **trois questions différentes** :
 
-## 3) Matériel (données)
-### 3.1 Ensemble de sujets (S)
-Chaque sujet doit avoir :
-- Identifiant interne (ex. `S_0001`)
-- Données astro/numérologie nécessaires au calcul (date/heure/lieu, ou équivalent)
-- Un **profil texte** (biographie + traits) rédigé **sans** inclure les données natal/numérologie
+1. Le moteur est-il techniquement cohérent et reproductible ?
+2. Le Soul Snapshot reproduit-il de manière crédible une personnalité documentée ?
+3. Les couches hypothétiques comme la carte natale ou la numérologie ajoutent-elles un pouvoir prédictif mesurable ?
 
-Recommandations :
-- Taille minimale MVP : N ≥ 30 (mieux : 50–200)
-- Diversité : âges, cultures, domaines, sexes, tempéraments
-- Ajouter un sous-ensemble “contrastes forts” (pour tester la sensibilité)
+Une réussite dans une question ne valide pas automatiquement les autres.
 
-### 3.2 Cartes du ciel anonymisées (C)
+---
+
+# A. Validation du moteur causal
+
+## A1. Déterminisme structurel
+
+Avec :
+
+- même snapshot ;
+- même stimulus structuré ;
+- même configuration ;
+
+le `ReactionState` doit être identique en mode déterministe.
+
+## A2. Invariants
+
+Tester :
+
+- snapshot non modifié ;
+- propagation bornée ;
+- inhibition fonctionnelle ;
+- renforcement fonctionnel ;
+- traitement des cycles ;
+- ordre stable ;
+- trace des chemins actifs.
+
+## A3. Tests contrefactuels
+
+Supprimer ou modifier un mécanisme du graphe et vérifier que la réaction change dans la direction prévue.
+
+---
+
+# B. Validation de fidélité de personnalité
+
+## B1. Données
+
 Pour chaque sujet :
-- Générer un objet `NatalChartFeatures` (format JSON) contenant uniquement des features autorisées.
-- Retirer : nom, URL, texte biographique, indices évidents (ex. “Stockholm”, si trop unique), tout identifiant direct.
 
-## 4) Contrôles anti-fuite (leakage)
-Checklist obligatoire :
-- Aucune mention de nom/personne dans les features.
-- Aucune donnée biographique dans les features.
-- Les prompts de test ne contiennent pas d’indices hors chart/features.
-- Séparation stricte entre : (A) génération des profils, (B) génération des cartes, (C) évaluation.
+- sources biographiques datées ;
+- échantillons de langage lorsque disponibles ;
+- événements connus ;
+- snapshots par périodes lorsque nécessaire ;
+- ensemble de situations de test non utilisées pour la construction.
 
-## 5) Design expérimental (en aveugle)
-### 5.1 Tâche principale : Matching K-choix
-Pour chaque essai :
-1) Sélectionner une carte anonymisée `C_i`.
-2) Sélectionner un ensemble de K profils candidats `{P_1..P_K}`, incluant le vrai.
-3) Donner à l’IA : `C_i` + la liste des profils candidats (texte), dans un ordre aléatoire.
-4) L’IA doit retourner :
-   - `predicted_profile_id`
-   - `confidence` (0–1)
-   - (optionnel) `rationale` (court, contrôlé)
+## B2. Tests aveugles
 
-K recommandé :
-- MVP : K=3 ou K=5
-- Ensuite : K=10
+Exemples :
 
-### 5.2 Répétitions
-- Chaque `C_i` doit être évaluée sur plusieurs ensembles de candidats (ex. 10 tirages) pour estimer une distribution de performance.
-- Random seed fixe pour reproductibilité (et noté dans les logs).
+### Matching de réactions
 
-### 5.3 Split (si vous entraînez/ajustez quelque chose)
-- `train` / `dev` / `test` (le test ne sert qu’une fois)
-- Si pas d’entraînement, conservez quand même un “holdout” pour éviter l’optimisation inconsciente.
+Présenter aux évaluateurs plusieurs réactions possibles et demander laquelle ressemble le plus au sujet.
 
-## 6) Baselines (obligatoires)
-- **Hasard** : performance attendue = 1/K.
-- **Heuristique simple** : ex. règle basée sur 1–2 features (pour vérifier si une fuite existe).
-- (Optionnel) Classifieur non-LLM : logistic regression / random forest sur features numériques.
+### Identification de persona
 
-## 7) Métriques
-- Accuracy top-1 (global)
-- Accuracy top-k (si vous faites classement)
-- Log-loss / Brier score (si confidence)
-- Matrice de confusion (par sous-groupes)
-- Effet vs hasard : `accuracy - 1/K`
+Générer des réponses à partir de plusieurs snapshots anonymisés et tester si des évaluateurs peuvent identifier le bon sujet au-dessus du hasard.
 
-## 8) Tests statistiques
-- **Test binomial** (top-1) vs probabilité 1/K
-- **Permutation test** (recommandé) : permuter les labels profils et recalculer la métrique
-- Correction multi-tests si vous comparez plusieurs variantes (Bonferroni ou FDR)
+### Comparaison par âge
 
-Rapporter :
-- p-value
-- intervalle de confiance (bootstrap)
-- taille d’effet
+Pour une même personne, tester si les réactions générées à partir de `John@20` et `John@50` reflètent les différences biographiques documentées.
 
-## 9) Robustesse / Ablations
-- Ablation par famille de features (retirer Mars/Saturne, retirer maisons, etc.)
-- Variantes numérologiques :
-  - pythagoricien standard vs inversé
-  - réduction différente (si applicable)
-- Vérification “base-invariance” si vous exploitez π / séquences de chiffres (éviter artefacts base-10)
+## B3. Métriques
 
-## 10) Traçabilité (reproductibilité)
-À logguer pour chaque essai :
-- date/heure
-- seed
-- version du modèle
-- version des prompts
-- config (ex. `inversion_enabled`, `standard_model`)
-- input hash (chart/features)
-- output (prediction + confidence)
-- durée/latence (optionnel)
+- accuracy top-1 ;
+- préférence pairwise ;
+- score moyen de fidélité ;
+- accord inter-évaluateurs ;
+- calibration ;
+- ablation de mécanismes.
 
-## 11) Sorties (fichiers)
-- `experiments/results_template.csv` : table des essais (1 ligne = 1 trial)
-- `experiments/run_manifest.json` : configuration + seeds + versions
-- `experiments/summary.md` : résultats agrégés + figures (si utiles)
+---
 
-## 12) Critères de succès (MVP)
-- Performance > hasard avec p < 0.05
-- Effet stable sur plusieurs seeds / tirages de candidats
-- Aucun signal évident de fuite (baseline heuristique ≈ hasard)
+# C. Protocole McCormick — natal chart / numérologie
 
-## 13) Limites et éthique
-- Interprétations : éviter de présenter les résultats comme des diagnostics médicaux.
-- Profils extrêmes/historiques : documenter les biais possibles, et garder le protocole centré sur la méthode.
+## C1. Hypothèse
+
+> Un modèle utilisant une carte du ciel anonymisée ou une signature numérologique peut prédire certains aspects d’un profil de personnalité au-delà d’un baseline approprié.
+
+## C2. H0 / H1
+
+- **H0** : aucune amélioration au-delà du hasard ou du baseline sans ces features.
+- **H1** : amélioration reproductible et statistiquement significative.
+
+## C3. Contrôles
+
+- anonymisation stricte ;
+- aucune fuite biographique ;
+- randomisation des candidats ;
+- holdout final ;
+- baseline aléatoire ;
+- baseline démographique lorsque pertinente ;
+- modèle identique sans features astrologiques/numérologiques ;
+- ablations par famille de features.
+
+## C4. Matching K-choix
+
+Pour chaque carte ou signature :
+
+1. sélectionner K profils candidats ;
+2. inclure le profil correct ;
+3. mélanger l’ordre ;
+4. produire classement + confiance ;
+5. répéter sur plusieurs ensembles de candidats.
+
+Performance attendue au hasard : `1/K`.
+
+## C5. Statistiques
+
+- test binomial pour top-1 ;
+- permutation test ;
+- bootstrap pour intervalles de confiance ;
+- Brier/log-loss pour calibration ;
+- correction multi-tests si plusieurs variantes sont explorées.
+
+---
+
+# D. Validation des transformations biographiques
+
+Lorsqu’un passage entre deux snapshots attribue un changement à un événement :
+
+- vérifier que l’événement est documenté ;
+- distinguer fait biographique et interprétation causale ;
+- permettre plusieurs hypothèses causales ;
+- tester l’ablation de la transformation ;
+- documenter le niveau de confiance.
+
+---
+
+# E. Traçabilité
+
+Chaque essai doit enregistrer :
+
+```text
+snapshot_id
+runtime_pack_id si utilisé
+engine_version
+activation_rules_version
+projection_version
+stimulus_hash
+seed si pertinent
+renderer_version
+hypothesis_layers_enabled
+output
+metrics
+```
+
+---
+
+# F. Critère général de réussite
+
+Le projet est renforcé lorsque :
+
+- le moteur est reproductible ;
+- les snapshots produisent des différences évaluables et cohérentes ;
+- les mécanismes explicatifs survivent aux ablations ;
+- les hypothèses symboliques montrent, si elles sont conservées, une valeur prédictive au-delà de contrôles adaptés.
+
+Une absence d’effet dans la partie astrologique ou numérologique n’invalide pas nécessairement l’architecture générale du graphe psycho-causal ; elle invalide ou affaiblit la couche testée.

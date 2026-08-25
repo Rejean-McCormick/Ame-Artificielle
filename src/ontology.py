@@ -186,16 +186,20 @@ class PiOntology:
           1) try json.loads
           2) if fails, repair common pattern: `]\s*\[` -> `,`
         """
+        cleaned = raw.strip()
+        # The historical ontology file was sometimes saved inside a Markdown code fence.
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
         try:
-            return json.loads(raw)
+            return json.loads(cleaned)
         except json.JSONDecodeError:
-            repaired = re.sub(r"\]\s*\[", ",", raw.strip())
+            repaired = re.sub(r"\]\s*\[", ",", cleaned)
             try:
                 return json.loads(repaired)
             except json.JSONDecodeError as e2:
                 raise OntologyError(
                     "Failed to parse pi_ontology.json even after lenient repair. "
-                    "Fix the file or export a valid single JSON array."
+                    "Fix the file or export a valid JSON array/object."
                 ) from e2
 
     @staticmethod
@@ -204,8 +208,19 @@ class PiOntology:
         Expected format: a JSON array of objects {index, digit, analysis}.
         Any object missing required keys is skipped.
         """
+        # Support both the historical list shape and a compact {digit: payload} mapping.
+        if isinstance(data, dict):
+            normalized = []
+            for key, payload in data.items():
+                if isinstance(payload, dict) and "analysis" in payload:
+                    obj = dict(payload)
+                    obj.setdefault("digit", key)
+                else:
+                    obj = {"digit": key, "analysis": payload if isinstance(payload, dict) else {"value": payload}}
+                normalized.append(obj)
+            data = normalized
         if not isinstance(data, list):
-            raise OntologyError("pi_ontology.json root must be a JSON array.")
+            raise OntologyError("pi_ontology.json root must be a JSON array or digit mapping.")
 
         entries: List[DigitEntry] = []
         for obj in data:

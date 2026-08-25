@@ -1,0 +1,89 @@
+{
+  "graph": {
+    "edges": [
+      {
+        "edge_id": "soul:edge:sha256:85b5b05db714f7a5dc97ae797f45e86eef64d1e1366f7dc609126326d65e1704",
+        "predicate": "predisposes_to",
+        "qualifiers": {
+          "strength": 0.8
+        },
+        "source": "affect:threat",
+        "target": "reaction:mistrust"
+      },
+      {
+        "edge_id": "soul:edge:sha256:a7949b31dc335571c4ae5178e3602c0a6e9f4efacc838b312389c83149ef8535",
+        "predicate": "activates",
+        "qualifiers": {
+          "strength": 0.9
+        },
+        "source": "concept:group-x",
+        "target": "association:group-x-threat"
+      },
+      {
+        "edge_id": "soul:edge:sha256:f9f3b35e84ad6c1c8986901f7fe65fae5ee567b145204abc515089eae523f6c7",
+        "predicate": "activates",
+        "qualifiers": {
+          "strength": 0.85
+        },
+        "source": "association:group-x-threat",
+        "target": "affect:threat"
+      }
+    ],
+    "metadata": {},
+    "nodes": [
+      {
+        "description": "",
+        "label": "menace perçue",
+        "node_id": "affect:threat",
+        "node_type": "AffectiveTendency",
+        "origin": "unknown",
+        "properties": {
+          "affect": {
+            "arousal": 0.7,
+            "threat_activation": 1.0,
+            "valence": -0.8
+          }
+        }
+      },
+      {
+        "description": "",
+        "label": "association groupe X → menace",
+        "node_id": "association:group-x-threat",
+        "node_type": "Association",
+        "origin": "acquired",
+        "properties": {}
+      },
+      {
+        "description": "",
+        "label": "groupe X",
+        "node_id": "concept:group-x",
+        "node_type": "Group",
+        "origin": "unknown",
+        "properties": {
+          "aliases": [
+            "personne du groupe X"
+          ]
+        }
+      },
+      {
+        "description": "",
+        "label": "méfiance",
+        "node_id": "reaction:mistrust",
+        "node_type": "ReactionPattern",
+        "origin": "unknown",
+        "properties": {
+          "tendency": "avoid",
+          "weight": 0.9
+        }
+      }
+    ]
+  },
+  "metadata": {},
+  "person_id": "person:john-doe",
+  "projection_refs": [],
+  "snapshot_id": "soul:snapshot:sha256:afce01f9b0f606dfb2404e251134e1979e585347bbb76bbc4a8f466e8aff882e",
+  "source_snapshot_ref": null,
+  "valid_during": {
+    "age": 20
+  }
+}

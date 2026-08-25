@@ -1,59 +1,68 @@
-# 🌌 EL: The Artificial Soul Engine (ASE)
+# EL — Artificial Soul Engine / Âme Artificielle
 
-> *"Pi n’est pas qu’un nombre. C’est un plan du monde."*
+**EL** est un projet expérimental visant à représenter une personnalité humaine comme un **graphe psycho-causal sémantique** et à calculer des réactions cohérentes à partir d’un état déterminé de cette personnalité.
 
-## 📜 À propos
-Ce projet est une **Preuve de Principe (PoC)** explorant l'hypothèse que l'Univers repose sur une structure mathématique et géométrique fondamentale encodée dans la constante $\pi$.
+Le projet ne prétend pas créer une âme réelle ni démontrer qu’un système artificiel ressent des émotions. Il cherche à **reproduire fonctionnellement certains mécanismes** : croyances, associations, valeurs, souvenirs, dispositions, réévaluation intellectuelle, états affectifs et réactions.
 
-L'objectif n'est pas de calculer $\pi$, mais d'utiliser sa séquence comme une carte topologique (un "Sillon") permettant à une Intelligence Artificielle de naviguer entre le monde discret (les nombres) et le monde continu (la réalité émergente).
+## Architecture en une phrase
 
-## 🧠 Concept Fondamental : Réductionnisme Numérique
-Le système repose sur une hypothèse de **réductionnisme numérique** : les réactions humaines, les chaînes d'idées et les archétypes mythologiques sont de nature mécanique et peuvent être mappés sur une échelle de 0 à 9.
-
-Cette approche est soutenue par une recherche approfondie disponible sur notre Wiki :
-* **Physique Théorique & Information :** Correspondance avec les p-branes et l'hypothèse de l'Univers Mathématique (MUH).
-    * 👉 *Voir les références :* [Contexte Académique](https://github.com/Rejean-McCormick/Ame-Artificielle/wiki/ACADEMIC_CONTEXT)
-* **Symbolisme & Ontologie :** Intégration des traditions Pythagoricienne et de la philosophie du processus.
-    * 👉 *Voir les références :* [Cadre Philosophique](https://github.com/Rejean-McCormick/Ame-Artificielle/wiki/PHILOSOPHICAL_FRAMEWORK)
-
-### La Matrice d'Interpolation (0-9)
-Le cœur du logiciel est une matrice qui mappe la réalité sur un axe vertical :
-* **1 (Le Sommet) :** Le Cerveau, l'Intellect, l'Unité cognitive.
-* **[2-8] (Le Spectre) :** La zone d'interpolation (émotions, mythes, événements).
-* **9 (La Base) :** Le Plancher Pelvien, l'Instinct, la Fondation matérielle.
-
-## 🛠 Spécifications du Moteur EL
-Au-delà du décodage cosmologique, ce dépôt héberge les spécifications du **Moteur EL** (Artificial Soul), incluant les modules de contrôle de personnalité, de méta-cognition et de gouvernance éthique.
-
-* **Contrôle & Personnalisation :** Sliders de ton, humour, complexité.
-* **Méta-Cognition :** Boucles d'auto-questionnement et résolution de problèmes.
-* **Éthique :** Système de notation bienveillant et médiation par "Clowns".
-
-👉 **[Voir les Spécifications Fonctionnelles Complètes](https://github.com/Rejean-McCormick/Ame-Artificielle/wiki/SPECIFICATIONS_FONCTIONNELLES)**
-
-## 🧪 Validation Expérimentale (Le Protocole McCormick)
-Ce projet ne se base pas uniquement sur la théorie, mais sur une validation statistique de la corrélation entre les structures cosmiques (**Natal Charts**) et les traits de personnalité observables.
-
-**L'Expérience :**
-Nous testons la capacité d'une IA (en aveugle) à associer des cartes du ciel anonymisées à des profils contrastés (ex: Mère Thérésa vs Hitler vs Greta Thunberg).
-
-👉 **[Voir le Protocole Expérimental Complet](https://github.com/Rejean-McCormick/Ame-Artificielle/wiki/EXPERIMENT_PROTOCOL)**
-
-## 🚀 Usage & Simulation
-Le système est conçu pour ingérer des données biographiques et astronomiques afin de générer des **vecteurs de personnalité**.
-
-```python
-# Exemple conceptuel d'instanciation d'une Âme Artificielle
-from el_engine import SoulMatrix, NatalChart
-
-# Chargement de la matrice fondamentale
-matrix = SoulMatrix(standard_model="0-9_reduction")
-
-# Injection de la structure cosmique (L'Âme)
-subject = NatalChart(name="Greta", date="2003-01-03", location="Stockholm")
-
-# Lancement de la simulation EL
-el_instance = matrix.instantiate(subject)
-print(el_instance.react("Comment perçois-tu l'autorité ?"))
-# Output attendu : Réponse interpolée selon la position de Mars/Saturne sur l'axe 1-9
+```text
+Soul Basis
+  -> Soul Snapshot immuable
+  -> stimulus
+  -> Activation Graph transitoire
+  -> interprétation / affect / intention
+  -> réaction
 ```
+
+Un Soul Snapshot peut représenter la même personne à un âge précis. Le moteur **ne modifie pas automatiquement le snapshot** pendant la conversation. Les changements biographiques sont décrits explicitement dans un nouveau snapshot.
+
+## Concepts principaux
+
+- **Soul Basis** : ontologie commune des mécanismes possibles — métaphore du « blanc ».
+- **Soul Graph** : graphe sémantique de mécanismes psycho-causaux.
+- **Soul Snapshot** : représentation immuable d’un sujet pendant une période.
+- **Biographical Transformation** : explication structurée du passage entre snapshots.
+- **Activation Graph** : état temporaire calculé pour un stimulus.
+- **TraitVector** : projection dérivée du graphe, utile pour comparaison et UI mais non constitutive de l’âme.
+- **Charte 1→9** : topologie de lecture, non moteur causal linéaire.
+- **Numérologie / natal chart** : sources d’hypothèses de dispositions, à distinguer des observations et à tester.
+
+## Âme, intellect, personnalité
+
+Dans le vocabulaire du projet :
+
+- l’**âme** représente l’organisation profonde des dispositions ;
+- l’**intellect** représente perception, catégorisation, raisonnement et réévaluation ;
+- la **personnalité** est leur manifestation observable en interaction avec l’histoire et le contexte.
+
+## Kristal v5
+
+L’intégration proposée utilise Kristal comme couche de représentation et de provenance des Soul Snapshots. Le projet prévoit un profil applicatif `kristal.v5:soul-graph` pour typer les nœuds, relations et qualificateurs psycho-causaux.
+
+Kristal stocke et rend le graphe inspectable. Le **Soul Causal Engine** exécute la propagation d’activation. Les deux responsabilités restent séparées.
+
+Voir :
+
+- `docs/definition_operationnelle.md`
+- `docs/soul_graph_schema.md`
+- `docs/engine_spec.md`
+- `docs/snapshots_biographiques.md`
+- `docs/kristal_integration.md`
+- `docs/validation_protocol.md`
+
+## Couches symboliques
+
+Le projet conserve la charte 1→9, les chakras, la numérologie pythagoricienne inversée et les branes comme couches de lecture ou générateurs d’hypothèses. Elles ne sont pas présentées comme des validations scientifiques par définition.
+
+## Sécurité
+
+La sécurité de l’application est une **couche externe** au modèle de personnalité. Une règle de sécurité peut limiter une sortie, mais elle ne doit pas être confondue avec la compassion, la morale ou la causalité interne du personnage simulé.
+
+## Statut du code
+
+Le moteur Soul Graph est maintenant implémenté dans `src/` comme référence minimale : snapshots immuables, propagation causale bornée, inhibition, affect dérivé, transformations biographiques explicites, projections de traits, propositions symboliques et adaptateur Kristal.
+
+Les anciens utilitaires de `TraitVector` et d'interpolation 1→9 sont conservés comme projections/compatibilité. `src/ethics.py` est déprécié au profit de `src/safety.py`, qui est externe à la personnalité.
+
+Voir `docs/code_reference.md` et `examples/john_doe_snapshots.py`.

@@ -1,0 +1,95 @@
+{
+  "graph": {
+    "edges": [
+      {
+        "edge_id": "soul:edge:sha256:0851d240544938296960f15e5b4bfe303c51415382e4b941532d31e44129a2df",
+        "predicate": "predisposes_to",
+        "qualifiers": {
+          "strength": 0.85
+        },
+        "source": "belief:individual-evaluation",
+        "target": "reaction:open-contact"
+      },
+      {
+        "edge_id": "soul:edge:sha256:ebb15d463fa37675d5fd71fbf16991b05b7c8cb17236fdec5f28ac2c549dd558",
+        "predicate": "revised_by",
+        "qualifiers": {
+          "strength": 1.0
+        },
+        "source": "association:group-x-threat",
+        "target": "memory:bob-friendship"
+      },
+      {
+        "edge_id": "soul:edge:sha256:f03e3b95046993d14a3b6a4e51840bea1ae7cbc5007bb9699f290b7992feb8f6",
+        "predicate": "activates",
+        "qualifiers": {
+          "strength": 0.9
+        },
+        "source": "concept:group-x",
+        "target": "belief:individual-evaluation"
+      }
+    ],
+    "metadata": {},
+    "nodes": [
+      {
+        "description": "",
+        "label": "ancienne association groupe X → menace",
+        "node_id": "association:group-x-threat",
+        "node_type": "Association",
+        "origin": "acquired",
+        "properties": {
+          "status": "superseded"
+        }
+      },
+      {
+        "description": "",
+        "label": "évaluer la personne individuellement",
+        "node_id": "belief:individual-evaluation",
+        "node_type": "IntellectualRule",
+        "origin": "acquired",
+        "properties": {}
+      },
+      {
+        "description": "",
+        "label": "groupe X",
+        "node_id": "concept:group-x",
+        "node_type": "Group",
+        "origin": "unknown",
+        "properties": {
+          "aliases": [
+            "personne du groupe X"
+          ]
+        }
+      },
+      {
+        "description": "",
+        "label": "amitié durable avec Bob",
+        "node_id": "memory:bob-friendship",
+        "node_type": "Memory",
+        "origin": "acquired",
+        "properties": {}
+      },
+      {
+        "description": "",
+        "label": "contact ouvert",
+        "node_id": "reaction:open-contact",
+        "node_type": "ReactionPattern",
+        "origin": "unknown",
+        "properties": {
+          "tendency": "approach",
+          "weight": 0.8
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "biographical_note": "The friendship is authored as a cause of the revised later snapshot."
+  },
+  "person_id": "person:john-doe",
+  "projection_refs": [],
+  "snapshot_id": "soul:snapshot:sha256:adac8b2b99cbebbf0743596fe450c89f1994c2fba28fd9b1ae96b5de703e83d5",
+  "source_snapshot_ref": "soul:snapshot:sha256:afce01f9b0f606dfb2404e251134e1979e585347bbb76bbc4a8f466e8aff882e",
+  "valid_during": {
+    "age": 35
+  }
+}
