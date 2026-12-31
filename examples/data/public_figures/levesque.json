@@ -1,0 +1,99 @@
+{
+  "person_id": "person:rene-levesque",
+  "name": "René Lévesque",
+  "knowledge_cutoff": "1980-05-20",
+  "corpus_created_at": "2026-12-31T02:06:22Z",
+  "observations": [
+    {
+      "id": "levesque_paul_sauve_autonomie",
+      "summary": "Après l’annonce du résultat, Lévesque interpelle les fédéralistes, nomme Trudeau et demande que les engagements de la campagne se traduisent en changements.",
+      "source": {
+        "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)",
+        "url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+        "published_on": "1980-05-20"
+      }
+    },
+    {
+      "id": "levesque_paul_sauve_resultat",
+      "summary": "Lévesque reconnaît la victoire du Non devant ses partisans et les invite à garder leur objectif d’égalité politique.",
+      "source": {
+        "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)",
+        "url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+        "published_on": "1980-05-20"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "levesque_vigilance_autonomie",
+      "statement": "Lévesque demande à Trudeau de donner suite aux promesses de changement. Il dit que le gouvernement du Québec veillera au respect des droits et de l’autonomie déjà exercés par la province.",
+      "topics": [
+        "quebec_future",
+        "quebec_autonomy",
+        "constitutional_renewal"
+      ],
+      "source": {
+        "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)",
+        "url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+        "published_on": "1980-05-20"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "levesque_accepte_resultat",
+      "statement": "Lévesque appelle les partisans du Oui à accepter le verdict du scrutin et à poursuivre leur objectif d’égalité politique.",
+      "topics": [
+        "referendum_response",
+        "referendum_result",
+        "political_equality"
+      ],
+      "source": {
+        "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)",
+        "url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+        "published_on": "1980-05-20"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "quebec_majority_non_1980",
+      "statement": "Le résultat annoncé le soir du 20 mai donne la majorité au Non au mandat de négocier la souveraineté-association.",
+      "topics": [
+        "quebec_future",
+        "referendum_result"
+      ],
+      "source": {
+        "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980",
+        "url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+        "published_on": "1980-05-20"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "levesque_defend_autonomy",
+      "label": "Demander des suites aux engagements de campagne et défendre l’autonomie du Québec",
+      "level": 6,
+      "tendency": "defend_quebec_autonomy",
+      "agenda": "quebec_future",
+      "knowledge_id": "levesque_vigilance_autonomie",
+      "observation_ids": [
+        "levesque_paul_sauve_autonomie"
+      ],
+      "supporting_knowledge_ids": [
+        "quebec_majority_non_1980"
+      ]
+    },
+    {
+      "id": "levesque_accept_result",
+      "label": "Reconnaître le verdict et rappeler l’objectif politique aux partisans",
+      "level": 3,
+      "tendency": "acknowledge_referendum_result",
+      "agenda": "referendum_response",
+      "knowledge_id": "levesque_accepte_resultat",
+      "observation_ids": [
+        "levesque_paul_sauve_resultat"
+      ]
+    }
+  ]
+}

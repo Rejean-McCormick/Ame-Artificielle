@@ -1,0 +1,290 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:22Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "1993-12-10"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+      "source_type": "document",
+      "source_url": "https://www.youtube.com/watch?v=D5Y3pQPH_o4",
+      "title": "INA — Remise du prix Nobel de la paix à Nelson Mandela et Frederik Willem de Klerk à Oslo"
+    },
+    {
+      "source_id": "source:ame-artificielle:88f3d092bc389c20302cb26ba7e374750e8272cab3a160cb0b2b35d804e6d37e",
+      "source_type": "document",
+      "source_url": "https://sahistory.org.za/archive/acceptance-speech-president-anc-nelson-mandela-nobel-peace-prize-award-ceremony-oslo-norway",
+      "title": "Nelson Mandela — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "mandela_equal_negotiation",
+      "statement": {
+        "subject": {
+          "external_id": "person:nelson-mandela"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Mandela affirme que toute la population sud-africaine doit pouvoir décider de l’avenir du pays en prenant part aux négociations sur un pied d’égalité."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1993-12-10",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "democratic_transition"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "equal_participation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "negotiation"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:88f3d092bc389c20302cb26ba7e374750e8272cab3a160cb0b2b35d804e6d37e",
+            "source_type": "document",
+            "source_url": "https://sahistory.org.za/archive/acceptance-speech-president-anc-nelson-mandela-nobel-peace-prize-award-ceremony-oslo-norway",
+            "title": "Nelson Mandela — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:92df1431b806f6bf3eb58c969e2786b5d3abeead698abd04c9df06268d498c48"
+    },
+    {
+      "source_assertion_id": "mandela_equal_rights",
+      "statement": {
+        "subject": {
+          "external_id": "person:nelson-mandela"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Mandela présente le respect des droits de chacun et le bien-être de toute la population comme des signes de réussite de la paix à construire."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1993-12-10",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "civil_rights"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "equal_rights"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "peacebuilding"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:88f3d092bc389c20302cb26ba7e374750e8272cab3a160cb0b2b35d804e6d37e",
+            "source_type": "document",
+            "source_url": "https://sahistory.org.za/archive/acceptance-speech-president-anc-nelson-mandela-nobel-peace-prize-award-ceremony-oslo-norway",
+            "title": "Nelson Mandela — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:cfb1819c8d36efbdd58aa02f98f5fa8bea0475aef38fa36cc5b9d0da3cbc8807"
+    },
+    {
+      "source_assertion_id": "nobel_joint_award_1993",
+      "statement": {
+        "subject": {
+          "external_id": "person:nelson-mandela"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Nelson Mandela et Frederik Willem de Klerk reçoivent conjointement le prix Nobel de la paix à Oslo le 10 décembre 1993."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1993-12-10",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "democratic_transition"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "nobel_ceremony"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+            "source_type": "document",
+            "source_url": "https://www.youtube.com/watch?v=D5Y3pQPH_o4",
+            "title": "INA — Remise du prix Nobel de la paix à Nelson Mandela et Frederik Willem de Klerk à Oslo"
+          }
+        }
+      ],
+      "assertion_id": "sha256:c843900949dc1acea4faab41c496be58f6daaa797b4fc00177d306983cb9c2c1"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+        "source_type": "document",
+        "source_url": "https://www.youtube.com/watch?v=D5Y3pQPH_o4",
+        "title": "INA — Remise du prix Nobel de la paix à Nelson Mandela et Frederik Willem de Klerk à Oslo"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:88f3d092bc389c20302cb26ba7e374750e8272cab3a160cb0b2b35d804e6d37e",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:88f3d092bc389c20302cb26ba7e374750e8272cab3a160cb0b2b35d804e6d37e",
+        "source_type": "document",
+        "source_url": "https://sahistory.org.za/archive/acceptance-speech-president-anc-nelson-mandela-nobel-peace-prize-award-ceremony-oslo-norway",
+        "title": "Nelson Mandela — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:nelson-mandela",
+      "cutoff": "1993-12-10"
+    }
+  },
+  "state_id": "sha256:a6b30c539a9837ea96fca1d04c0b83a90bdc479ebda14b9f155b0b4e0d13a745",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "a6b30c539a9837ea96fca1d04c0b83a90bdc479ebda14b9f155b0b4e0d13a745"
+  }
+}

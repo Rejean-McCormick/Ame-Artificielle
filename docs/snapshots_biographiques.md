@@ -16,14 +16,15 @@ Représenter la même personne à différents âges sans apprentissage automatiq
     "from_age": 30,
     "to_age": 39
   },
-  "derived_from_snapshot": "sha256:...",
-  "transformation_refs": ["bio-transform:..."]
+  "source_snapshot_ref": "sha256:..."
 }
 ```
 
 ---
 
 ## 3. Transformation
+
+Plusieurs épisodes datés peuvent étayer une hypothèse de transformation. Le cadre TESSERA décrit ce passage de séquences répétées en situation à des changements plus durables. Dans les données d’un snapshot, le fait documenté, le récit qu’en donne le sujet et la modification proposée par l’auteur du graphe ont chacun leur provenance. Le snapshot fictif de John à 35 ans illustre ces trois entrées dans `metadata.biographical_evidence`. [Wrzus et Roberts, 2017](https://journals.sagepub.com/doi/10.1177/1088868316652279) · [McAdams et Pals, 2006](https://pubmed.ncbi.nlm.nih.gov/16594837/)
 
 Une transformation doit décrire séparément :
 

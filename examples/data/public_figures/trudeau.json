@@ -1,0 +1,99 @@
+{
+  "person_id": "person:pierre-elliott-trudeau",
+  "name": "Pierre Elliott Trudeau",
+  "knowledge_cutoff": "1980-05-20",
+  "corpus_created_at": "2026-12-31T02:06:22Z",
+  "observations": [
+    {
+      "id": "trudeau_paul_sauve_renouvellement",
+      "summary": "Dans son discours du 14 mai à Montréal, Trudeau s’engage devant ses partisans à lancer le renouvellement constitutionnel si le Non l’emporte.",
+      "source": {
+        "title": "Radio-Canada — Le Téléjournal du 14 mai 1980, allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé",
+        "url": "https://www.youtube.com/watch?v=BMhBjCOzBiI",
+        "published_on": "1980-05-14"
+      }
+    },
+    {
+      "id": "trudeau_paul_sauve_negotiate",
+      "summary": "Dans la même allocution, Trudeau distingue la négociation d’une réforme fédérale de la négociation de la souveraineté-association.",
+      "source": {
+        "title": "Cabinet du premier ministre — Allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé (transcription reproduite par Canada History)",
+        "url": "https://canadahistory.ca/sections/documents/leaders/Trudeau/Speech%20at%20Paul%20Sauve%20Arena%20May%2014%201980.htm",
+        "published_on": "1980-05-14"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "trudeau_federal_renewal",
+      "statement": "Trudeau présente un vote majoritaire pour le Non comme un mandat de renouveler le fédéralisme. Il s’engage à engager le processus constitutionnel dès ce résultat.",
+      "topics": [
+        "quebec_future",
+        "federal_renewal",
+        "constitutional_renewal"
+      ],
+      "source": {
+        "title": "Cabinet du premier ministre — Allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé (transcription reproduite par Canada History)",
+        "url": "https://canadahistory.ca/sections/documents/leaders/Trudeau/Speech%20at%20Paul%20Sauve%20Arena%20May%2014%201980.htm",
+        "published_on": "1980-05-14"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "trudeau_limits_association_mandate",
+      "statement": "Trudeau soutient qu’un vote québécois favorable à la souveraineté-association ne créerait aucune obligation pour les autres provinces d’accepter l’association proposée.",
+      "topics": [
+        "economic_association",
+        "sovereignty_association",
+        "provincial_consent"
+      ],
+      "source": {
+        "title": "Cabinet du premier ministre — Allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé (transcription reproduite par Canada History)",
+        "url": "https://canadahistory.ca/sections/documents/leaders/Trudeau/Speech%20at%20Paul%20Sauve%20Arena%20May%2014%201980.htm",
+        "published_on": "1980-05-14"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "quebec_majority_non_1980",
+      "statement": "Le résultat annoncé le soir du 20 mai donne la majorité au Non au mandat de négocier la souveraineté-association.",
+      "topics": [
+        "quebec_future",
+        "referendum_result"
+      ],
+      "source": {
+        "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980",
+        "url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+        "published_on": "1980-05-20"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "trudeau_frame_federal_renewal",
+      "label": "Donner suite au vote par un renouvellement constitutionnel dans le cadre fédéral",
+      "level": 1,
+      "tendency": "pursue_federal_renewal",
+      "agenda": "quebec_future",
+      "knowledge_id": "trudeau_federal_renewal",
+      "observation_ids": [
+        "trudeau_paul_sauve_renouvellement"
+      ],
+      "supporting_knowledge_ids": [
+        "quebec_majority_non_1980"
+      ]
+    },
+    {
+      "id": "trudeau_bound_association",
+      "label": "Poser le consentement des autres provinces comme condition d’une association",
+      "level": 6,
+      "tendency": "distinguish_provincial_consent",
+      "agenda": "economic_association",
+      "knowledge_id": "trudeau_limits_association_mandate",
+      "observation_ids": [
+        "trudeau_paul_sauve_negotiate"
+      ]
+    }
+  ]
+}

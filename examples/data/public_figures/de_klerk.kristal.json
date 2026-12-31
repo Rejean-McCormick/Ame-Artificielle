@@ -1,0 +1,290 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:22Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "1993-12-10"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:016287b54258561f2401a989df7235052dd5d73005c2165c027a6631de7adc51",
+      "source_type": "document",
+      "source_url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+      "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+    },
+    {
+      "source_id": "source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+      "source_type": "document",
+      "source_url": "https://www.youtube.com/watch?v=D5Y3pQPH_o4",
+      "title": "INA — Remise du prix Nobel de la paix à Nelson Mandela et Frederik Willem de Klerk à Oslo"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "de_klerk_constitutional_safeguards",
+      "statement": {
+        "subject": {
+          "external_id": "person:frederik-willem-de-klerk"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "De Klerk présente la Constitution de transition alors discutée comme un cadre de paix fondé sur une déclaration des droits, un juge constitutionnel indépendant et un partage des pouvoirs."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1993-12-10",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "constitution"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "democratic_transition"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "institutional_safeguards"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:016287b54258561f2401a989df7235052dd5d73005c2165c027a6631de7adc51",
+            "source_type": "document",
+            "source_url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+            "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:761d4c24d98baf2d5b950f9e0056b7bc2b6c9913d16a79e064b587ef7ada151c"
+    },
+    {
+      "source_assertion_id": "de_klerk_negotiated_competition",
+      "statement": {
+        "subject": {
+          "external_id": "person:frederik-willem-de-klerk"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "De Klerk présente la compétition électorale avec Mandela comme compatible avec les règles et les garanties issues de la négociation."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1993-12-10",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "electoral_competition"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "negotiation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "peacebuilding"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:016287b54258561f2401a989df7235052dd5d73005c2165c027a6631de7adc51",
+            "source_type": "document",
+            "source_url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+            "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:b7798730f4e2db7ab605952a5a5b19e3f92d9615723736ac73b5da8274361039"
+    },
+    {
+      "source_assertion_id": "nobel_joint_award_1993",
+      "statement": {
+        "subject": {
+          "external_id": "person:frederik-willem-de-klerk"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Nelson Mandela et Frederik Willem de Klerk reçoivent conjointement le prix Nobel de la paix à Oslo le 10 décembre 1993."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1993-12-10",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "democratic_transition"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "nobel_ceremony"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+            "source_type": "document",
+            "source_url": "https://www.youtube.com/watch?v=D5Y3pQPH_o4",
+            "title": "INA — Remise du prix Nobel de la paix à Nelson Mandela et Frederik Willem de Klerk à Oslo"
+          }
+        }
+      ],
+      "assertion_id": "sha256:28bad315b665c5c610576fb3242c1fe060bd8f1fab842aa7352e0a8823b38289"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:016287b54258561f2401a989df7235052dd5d73005c2165c027a6631de7adc51",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:016287b54258561f2401a989df7235052dd5d73005c2165c027a6631de7adc51",
+        "source_type": "document",
+        "source_url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+        "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:69bd1c691bf37fda8e458b6517072cd3027fcb24786119d31ed3cc71bb752d18",
+        "source_type": "document",
+        "source_url": "https://www.youtube.com/watch?v=D5Y3pQPH_o4",
+        "title": "INA — Remise du prix Nobel de la paix à Nelson Mandela et Frederik Willem de Klerk à Oslo"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:frederik-willem-de-klerk",
+      "cutoff": "1993-12-10"
+    }
+  },
+  "state_id": "sha256:c39f92d761c0f4baad71c42baeeb60362e7b846146b21c77ad2a3569a8a01413",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "c39f92d761c0f4baad71c42baeeb60362e7b846146b21c77ad2a3569a8a01413"
+  }
+}

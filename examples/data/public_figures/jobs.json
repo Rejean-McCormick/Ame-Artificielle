@@ -1,0 +1,225 @@
+{
+  "person_id": "person:steve-jobs",
+  "name": "Steve Jobs",
+  "knowledge_cutoff": "2007-05-29",
+  "corpus_created_at": "2026-12-31T02:06:24Z",
+  "response_profile": {
+    "deliberation": 0.35,
+    "competition_sensitivity": 0.6
+  },
+  "observations": [
+    {
+      "id": "jobs_macworld_2007_combination",
+      "summary": "Lors de la présentation de l’iPhone, Jobs présente la téléphonie, le baladeur et l’accès à Internet comme les usages d’un appareil unique.",
+      "source": {
+        "title": "Apple — Présentation de l’iPhone à Macworld",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+        "published_on": "2007-01-09"
+      }
+    },
+    {
+      "id": "jobs_stanford_2005_calligraphy",
+      "summary": "À Stanford, Jobs raconte avoir d’abord suivi un cours de calligraphie par curiosité et établit ensuite un lien avec les choix typographiques du Macintosh.",
+      "source": {
+        "title": "Stanford — Discours de remise des diplômes de Steve Jobs",
+        "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+        "published_on": "2005-06-12"
+      }
+    },
+    {
+      "id": "jobs_macworld_2007_touch_control",
+      "summary": "Dans l’annonce de l’iPhone, Jobs met en avant le contrôle au doigt et Apple décrit une interface multipoint commune aux usages de l’appareil.",
+      "source": {
+        "title": "Apple — Présentation de l’iPhone à Macworld",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+        "published_on": "2007-01-09"
+      }
+    },
+    {
+      "id": "jobs_macworld_2007_visual_voicemail",
+      "summary": "Apple décrit un usage concret de l’interface de l’iPhone. Une liste permet de choisir directement le message vocal à écouter.",
+      "source": {
+        "title": "Apple — Présentation de l’iPhone à Macworld",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+        "published_on": "2007-01-09"
+      }
+    },
+    {
+      "id": "jobs_wwdc_2005_intel_preview",
+      "summary": "Lors de la conférence de Jobs à la WWDC, Apple montre Mac OS X sur un Mac Intel et annonce un kit de transition destiné à certaines catégories de développeurs.",
+      "source": {
+        "title": "Apple — Annonce de la transition du Mac vers les processeurs Intel",
+        "url": "https://www.apple.com/newsroom/2005/06/06Apple-to-Use-Intel-Microprocessors-Beginning-in-2006/",
+        "published_on": "2005-06-06"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "apple_iphone_announcement",
+      "statement": "Apple présente le 9 janvier 2007 un appareil combinant un téléphone, un baladeur à écran large et un terminal Internet, avec une interface multipoint commandée au doigt.",
+      "topics": [
+        "personal_computing",
+        "interface_design"
+      ],
+      "source": {
+        "title": "Apple — Présentation de l’iPhone à Macworld",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+        "published_on": "2007-01-09"
+      },
+      "status": "public_record"
+    },
+    {
+      "id": "jobs_calligraphy_macintosh",
+      "statement": "Dans son récit à Stanford, Jobs relie ce qu’il a appris en calligraphie à l’intégration de choix typographiques dans le premier Macintosh.",
+      "topics": [
+        "learning",
+        "typography"
+      ],
+      "source": {
+        "title": "Stanford — Discours de remise des diplômes de Steve Jobs",
+        "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+        "published_on": "2005-06-12"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "apple_iphone_touch_control",
+      "statement": "Lors de l’annonce de l’iPhone, Jobs présente le contrôle au doigt comme un élément central de l’interface. Apple décrit un écran multipoint qui dessert les différents usages du produit.",
+      "topics": [
+        "platform_opening",
+        "touch_interface"
+      ],
+      "source": {
+        "title": "Apple — Présentation de l’iPhone à Macworld",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+        "published_on": "2007-01-09"
+      },
+      "status": "public_record"
+    },
+    {
+      "id": "apple_iphone_visual_voicemail_use_case",
+      "statement": "Dans sa présentation de l’iPhone, Apple décrit le parcours de consultation d’un message vocal depuis une liste, avec accès direct au message choisi.",
+      "topics": [
+        "platform_opening",
+        "use_case"
+      ],
+      "source": {
+        "title": "Apple — Présentation de l’iPhone à Macworld",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+        "published_on": "2007-01-09"
+      },
+      "status": "public_record"
+    },
+    {
+      "id": "apple_intel_developer_transition_kit",
+      "statement": "En juin 2005, Apple annonce un kit de développement réservé aux membres Select et Premier de son programme développeurs pour préparer des applications compatibles avec les Mac PowerPC et Intel.",
+      "topics": [
+        "platform_opening",
+        "developer_access"
+      ],
+      "source": {
+        "title": "Apple — Annonce de la transition du Mac vers les processeurs Intel",
+        "url": "https://www.apple.com/newsroom/2005/06/06Apple-to-Use-Intel-Microprocessors-Beginning-in-2006/",
+        "published_on": "2005-06-06"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "jobs_integrated_interface",
+      "label": "Présenter les usages à travers une expérience intégrée et une interface commune",
+      "level": 8,
+      "tendency": "prioritize_integrated_experience",
+      "agenda": "personal_computing",
+      "knowledge_id": "apple_iphone_announcement",
+      "observation_ids": [
+        "jobs_macworld_2007_combination"
+      ]
+    },
+    {
+      "id": "jobs_reuse_unexpected_learning",
+      "label": "Relier un apprentissage fait par curiosité à une décision de conception ultérieure",
+      "level": 7,
+      "tendency": "connect_experience_to_design",
+      "agenda": "learning",
+      "knowledge_id": "jobs_calligraphy_macintosh",
+      "observation_ids": [
+        "jobs_stanford_2005_calligraphy"
+      ]
+    },
+    {
+      "id": "jobs_protect_interface",
+      "label": "Préserver l’interface utilisateur dans la proposition d’ouverture",
+      "level": 6,
+      "tendency": "protect_interface",
+      "agenda": "platform_opening",
+      "knowledge_id": "apple_iphone_touch_control",
+      "observation_ids": [
+        "jobs_macworld_2007_touch_control"
+      ],
+      "when": {
+        "phase": "opening",
+        "partner_requests_access": true,
+        "interface_preserved": true,
+        "prototype_possible": true
+      }
+    },
+    {
+      "id": "jobs_request_use_case_demonstration",
+      "label": "Demander une démonstration sur un parcours utilisateur concret",
+      "level": 2,
+      "tendency": "request_use_case_demonstration",
+      "agenda": "platform_opening",
+      "knowledge_id": "apple_iphone_visual_voicemail_use_case",
+      "observation_ids": [
+        "jobs_macworld_2007_visual_voicemail"
+      ],
+      "when": {
+        "phase": "opening",
+        "partner_requests_access": true,
+        "interface_preserved": true,
+        "prototype_possible": true
+      }
+    },
+    {
+      "id": "jobs_consider_bounded_pilot",
+      "label": "Envisager avec le partenaire un essai délimité qui préserve l’interface",
+      "level": 4,
+      "tendency": "consider_bounded_pilot",
+      "agenda": "platform_opening",
+      "knowledge_id": "apple_intel_developer_transition_kit",
+      "observation_ids": [
+        "jobs_wwdc_2005_intel_preview",
+        "jobs_macworld_2007_touch_control"
+      ],
+      "reply_to": "propose_partner_pilot",
+      "when": {
+        "phase": "reply",
+        "partner_requests_access": true,
+        "interface_preserved": true,
+        "prototype_possible": true
+      }
+    },
+    {
+      "id": "jobs_set_interface_boundary",
+      "label": "Fixer le périmètre des tests autour d’une interface préservée",
+      "level": 6,
+      "tendency": "set_interface_boundary",
+      "agenda": "platform_opening",
+      "knowledge_id": "apple_iphone_touch_control",
+      "observation_ids": [
+        "jobs_macworld_2007_touch_control",
+        "jobs_wwdc_2005_intel_preview"
+      ],
+      "reply_to": "request_compatibility_tests",
+      "when": {
+        "phase": "reply",
+        "partner_requests_access": true,
+        "interface_preserved": true,
+        "prototype_possible": true
+      }
+    }
+  ]
+}

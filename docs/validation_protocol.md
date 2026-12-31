@@ -40,6 +40,12 @@ Tester :
 
 Supprimer ou modifier un mécanisme du graphe et vérifier que la réaction change dans la direction prévue.
 
+## A4. Situation, évaluation et réponse
+
+À snapshot et configuration fixes, rejouer des situations qui diffèrent par une caractéristique observable. À événement et configuration fixes, comparer les appréciations produites par deux états biographiques ou par deux variantes d'une règle de réévaluation. Vérifier les points d'entrée, les sources de l'appréciation et les effets sur les tendances. Une ablation de l’intégration approche–évitement permet aussi de vérifier quelles tendances restent actives sans réponse intégrée. [Alignement théorique](theoretical_alignment.md#connaissances-évaluation-et-régulation)
+
+Un profil de réactions simulées doit signaler les scénarios retenus, leur couverture et le nombre de cas de chaque catégorie. Des répétitions à configuration identique vérifient le déterminisme. La variation d'un profil se lit sur des scénarios distincts, avec leurs conditions et leur pondération. [Fleeson, 2001](https://pubmed.ncbi.nlm.nih.gov/11414368/)
+
 ---
 
 # B. Validation de fidélité de personnalité
@@ -79,6 +85,12 @@ Pour une même personne, tester si les réactions générées à partir de `John
 - calibration ;
 - ablation de mécanismes.
 
+## B4. Comparaison sur des observations réservées
+
+Figer les snapshots avant l'évaluation et réserver des épisodes comparables dont les réactions ont été recueillies indépendamment. Consigner les caractéristiques observables d'une scène, l'appréciation rapportée par la personne et sa réaction. Garder l'origine d'une appréciation éditoriale ou inférée. Pour un épisode historique, la date d'une source, sa perspective et les divergences entre témoins déterminent ce qu'elle permet d'établir. [Cervone, 2004](https://pubmed.ncbi.nlm.nih.gov/14756593/) · [Snapshots biographiques](snapshots_biographiques.md)
+
+Observer plusieurs épisodes par catégorie pour évaluer un profil conditionnel. Comparer les tendances simulées aux réactions réservées et mesurer l'accord des annotateurs, avec des références qui disposent des mêmes données biographiques. Une comparaison peut opposer le graphe mis à l'épreuve à un modèle de traits agrégés ou à un modèle qui prédit la réaction la plus fréquente de chaque situation. Les mesures de fidélité décrivent le corpus et les conditions de cette étude. [Shoda, Mischel et Wright, 1994](https://pubmed.ncbi.nlm.nih.gov/7965613/) · [Fleeson et Jayawickreme, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4472377/)
+
 ---
 
 # C. Protocole McCormick — natal chart / numérologie
@@ -103,6 +115,8 @@ Pour une même personne, tester si les réactions générées à partir de `John
 - modèle identique sans features astrologiques/numérologiques ;
 - ablations par famille de features.
 
+Pour comparer les versions sans numérologie, standard et inversée, figer le graphe de base, les scénarios, les règles et la méthode de classement. Utiliser les mêmes candidats pour les trois versions et conserver le corrigé chez un évaluateur séparé jusqu'au verrouillage des classements. Comparer des groupes de contexte linguistique et démographique proches, puis vérifier le résultat avec des signatures permutées dans ces groupes. Des résumés biographiques reconnaissables peuvent révéler l'identité malgré le retrait des noms. [Règle pilote et encodage](numerology_pipeline.md) · [Yahagi, prépublication 2026](https://sciety.org/articles/activity/10.31234/osf.io/gm82t_v1)
+
 ## C4. Matching K-choix
 
 Pour chaque carte ou signature :
@@ -117,11 +131,17 @@ Performance attendue au hasard : `1/K`.
 
 ## C5. Statistiques
 
-- test binomial pour top-1 ;
+- test binomial pour le top-1 lorsque les essais sont indépendants et de même probabilité sous le hasard
 - permutation test ;
 - bootstrap pour intervalles de confiance ;
 - Brier/log-loss pour calibration ;
 - correction multi-tests si plusieurs variantes sont explorées.
+
+Lorsque les mêmes sujets réapparaissent dans plusieurs tirages, comparer les variantes par écarts appariés et tenir compte des répétitions au niveau du sujet. Figer le critère principal et le plus petit gain pertinent avant le test. Les mesures de calibration nécessitent des probabilités définies pour les choix évalués.
+
+## C6. Portée empirique
+
+Un test de la règle d’EL réclame des cibles comportementales indépendantes, une couverture suffisante des chiffres étudiés et des prédictions verrouillées avant la cotation. Genovese teste le chiffre de naissance chez des lauréats et Yahagi étudie des trajectoires publiques. Le pilote EL porte sur le nombre d’expression inversé et la recherche de précisions dans une situation ambiguë. [Genovese, 2017](https://www.jasnh.com/pdf/Vol13-No2-article2.pdf) · [Yahagi, prépublication 2026](https://sciety.org/articles/activity/10.31234/osf.io/gm82t_v1) · [Règle pilote](numerology_pipeline.md#règle-pilote-implémentée)
 
 ---
 
@@ -134,6 +154,8 @@ Lorsqu’un passage entre deux snapshots attribue un changement à un événemen
 - permettre plusieurs hypothèses causales ;
 - tester l’ablation de la transformation ;
 - documenter le niveau de confiance.
+
+Une séquence d'épisodes documentés permet d'éprouver l'idée qu'un changement s'est consolidé avec le temps. Le récit que la personne fait de ces épisodes est une source sur le sens qu'elle leur donne. L'observation du comportement avant et après la transition porte sur l'évolution des réactions. Conserver ces deux provenances permet de discuter les explications en concurrence. [Wrzus et Roberts, 2017](https://journals.sagepub.com/doi/10.1177/1088868316652279) · [McAdams et Pals, 2006](https://pubmed.ncbi.nlm.nih.gov/16594837/)
 
 ---
 
@@ -154,6 +176,8 @@ hypothesis_layers_enabled
 output
 metrics
 ```
+
+Pour les cas conditionnés par la situation, joindre aussi la composition du jeu de scénarios, les références des observations retenues et les sources des évaluations éditoriales. Les prédictions verrouillées, les observations et le corrigé d'appariement disposent de fichiers ou de rôles d'accès distincts pendant l'essai.
 
 ---
 

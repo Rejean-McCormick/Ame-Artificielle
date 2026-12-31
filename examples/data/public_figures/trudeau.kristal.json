@@ -1,0 +1,290 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:22Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "1980-05-20"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:6f936a301bc3d44a14482468a9b6938b2db75de88d88d1d4558a60c57f9c16b4",
+      "source_type": "document",
+      "source_url": "https://canadahistory.ca/sections/documents/leaders/Trudeau/Speech%20at%20Paul%20Sauve%20Arena%20May%2014%201980.htm",
+      "title": "Cabinet du premier ministre — Allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé (transcription reproduite par Canada History)"
+    },
+    {
+      "source_id": "source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+      "source_type": "document",
+      "source_url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+      "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "quebec_majority_non_1980",
+      "statement": {
+        "subject": {
+          "external_id": "person:pierre-elliott-trudeau"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Le résultat annoncé le soir du 20 mai donne la majorité au Non au mandat de négocier la souveraineté-association."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1980-05-20",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "quebec_future"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "referendum_result"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+            "source_type": "document",
+            "source_url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+            "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980"
+          }
+        }
+      ],
+      "assertion_id": "sha256:403c3c3f054e614cc04f22808f3222b27c83387eb9f862793730cbed1bd95049"
+    },
+    {
+      "source_assertion_id": "trudeau_federal_renewal",
+      "statement": {
+        "subject": {
+          "external_id": "person:pierre-elliott-trudeau"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Trudeau présente un vote majoritaire pour le Non comme un mandat de renouveler le fédéralisme. Il s’engage à engager le processus constitutionnel dès ce résultat."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1980-05-14",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "constitutional_renewal"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "federal_renewal"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "quebec_future"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:6f936a301bc3d44a14482468a9b6938b2db75de88d88d1d4558a60c57f9c16b4",
+            "source_type": "document",
+            "source_url": "https://canadahistory.ca/sections/documents/leaders/Trudeau/Speech%20at%20Paul%20Sauve%20Arena%20May%2014%201980.htm",
+            "title": "Cabinet du premier ministre — Allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé (transcription reproduite par Canada History)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:69dc11f9f49a10dd232fa4e288d3226c23810fe7e835873ba887f7c65beac607"
+    },
+    {
+      "source_assertion_id": "trudeau_limits_association_mandate",
+      "statement": {
+        "subject": {
+          "external_id": "person:pierre-elliott-trudeau"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Trudeau soutient qu’un vote québécois favorable à la souveraineté-association ne créerait aucune obligation pour les autres provinces d’accepter l’association proposée."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1980-05-14",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "economic_association"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "provincial_consent"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "sovereignty_association"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:6f936a301bc3d44a14482468a9b6938b2db75de88d88d1d4558a60c57f9c16b4",
+            "source_type": "document",
+            "source_url": "https://canadahistory.ca/sections/documents/leaders/Trudeau/Speech%20at%20Paul%20Sauve%20Arena%20May%2014%201980.htm",
+            "title": "Cabinet du premier ministre — Allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé (transcription reproduite par Canada History)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:1ccf14832014aac5562faddb464e19913c99750cc86b8b9092fd5a9f336c570c"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:6f936a301bc3d44a14482468a9b6938b2db75de88d88d1d4558a60c57f9c16b4",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:6f936a301bc3d44a14482468a9b6938b2db75de88d88d1d4558a60c57f9c16b4",
+        "source_type": "document",
+        "source_url": "https://canadahistory.ca/sections/documents/leaders/Trudeau/Speech%20at%20Paul%20Sauve%20Arena%20May%2014%201980.htm",
+        "title": "Cabinet du premier ministre — Allocution de Pierre Elliott Trudeau au Centre Paul-Sauvé (transcription reproduite par Canada History)"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+        "source_type": "document",
+        "source_url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+        "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:pierre-elliott-trudeau",
+      "cutoff": "1980-05-20"
+    }
+  },
+  "state_id": "sha256:a3659f1861d1ff69e674bd4dcc70e92283dc76c1e40ac45ee1d7f12d61eec980",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "a3659f1861d1ff69e674bd4dcc70e92283dc76c1e40ac45ee1d7f12d61eec980"
+  }
+}

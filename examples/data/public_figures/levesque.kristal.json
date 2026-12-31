@@ -1,0 +1,290 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:22Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "1980-05-20"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:a83421e597400c965043a8fda12342adaae37673ccf75001b7363f9130b4d6b6",
+      "source_type": "document",
+      "source_url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+      "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)"
+    },
+    {
+      "source_id": "source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+      "source_type": "document",
+      "source_url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+      "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "levesque_accepte_resultat",
+      "statement": {
+        "subject": {
+          "external_id": "person:rene-levesque"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Lévesque appelle les partisans du Oui à accepter le verdict du scrutin et à poursuivre leur objectif d’égalité politique."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1980-05-20",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "political_equality"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "referendum_response"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "referendum_result"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:a83421e597400c965043a8fda12342adaae37673ccf75001b7363f9130b4d6b6",
+            "source_type": "document",
+            "source_url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+            "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:0f65c20e38c2e2bb299f602133a581a44f57e2dd61b410f7c3c8005d0a931a77"
+    },
+    {
+      "source_assertion_id": "levesque_vigilance_autonomie",
+      "statement": {
+        "subject": {
+          "external_id": "person:rene-levesque"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Lévesque demande à Trudeau de donner suite aux promesses de changement. Il dit que le gouvernement du Québec veillera au respect des droits et de l’autonomie déjà exercés par la province."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1980-05-20",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "constitutional_renewal"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "quebec_autonomy"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "quebec_future"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:a83421e597400c965043a8fda12342adaae37673ccf75001b7363f9130b4d6b6",
+            "source_type": "document",
+            "source_url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+            "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)"
+          }
+        }
+      ],
+      "assertion_id": "sha256:e7629d06842e77dfa6157d474fc5033dd0ebf721efe16364beef398cec5d0adc"
+    },
+    {
+      "source_assertion_id": "quebec_majority_non_1980",
+      "statement": {
+        "subject": {
+          "external_id": "person:rene-levesque"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Le résultat annoncé le soir du 20 mai donne la majorité au Non au mandat de négocier la souveraineté-association."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1980-05-20",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "quebec_future"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "referendum_result"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+            "source_type": "document",
+            "source_url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+            "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980"
+          }
+        }
+      ],
+      "assertion_id": "sha256:006c642547ed10e93d8513ba777e05714442e2e3bbeea798462920138fa4e260"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:a83421e597400c965043a8fda12342adaae37673ccf75001b7363f9130b4d6b6",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:a83421e597400c965043a8fda12342adaae37673ccf75001b7363f9130b4d6b6",
+        "source_type": "document",
+        "source_url": "https://www.soppoq.org/wp-content/uploads/2025/02/20-mai-1980_RLEVESQUE_Devoilement-resultats-referendaires-1980.pdf",
+        "title": "René Lévesque — Dévoilement des résultats référendaires, Centre Paul-Sauvé (transcription de la SOPPOQ)"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:22Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:af3117618ecdb201f448345c710113f5eacdceab36cc6de77c7b7333de9dddaf",
+        "source_type": "document",
+        "source_url": "https://www.youtube.com/watch?v=3aOWy7mAZFE",
+        "title": "Radio-Canada — Émission spéciale La Réponse, annonce du résultat référendaire du 20 mai 1980"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:rene-levesque",
+      "cutoff": "1980-05-20"
+    }
+  },
+  "state_id": "sha256:12882af88d7056a6780d8f2ecabbf7bb363d5347906227cd0633189117ce6b2b",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "12882af88d7056a6780d8f2ecabbf7bb363d5347906227cd0633189117ce6b2b"
+  }
+}

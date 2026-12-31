@@ -1,0 +1,281 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:24Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2009-05-31"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:4029cd2748f587191728115b73aa21412aad0efa69a4340d3399059abe0b3c59",
+      "source_type": "document",
+      "source_url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+      "title": "Laura Barton, The Guardian — entretien avec Lady Gaga"
+    },
+    {
+      "source_id": "source:ame-artificielle:d84f4603d52a5047cb1d93e1e15e19aa6150df52af83d33c39d1c27714df90a8",
+      "source_type": "document",
+      "source_url": "https://www.bmi.com/advice/lady_gaga_delivers_dynamic_dance_pop",
+      "title": "Kevin Zimmerman, BMI — Lady Gaga Delivers Dynamic Dance-Pop"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "gaga_costume_and_music_designed_together",
+      "statement": {
+        "subject": {
+          "external_id": "person:lady-gaga"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Gaga a expliqué à BMI qu’elle pense aux costumes de scène pendant l’écriture et qu’elle travaille la musique, la mode et la performance comme les éléments d’un même spectacle."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2008-12-10",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "costume"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "performance_art"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "stagecraft"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:d84f4603d52a5047cb1d93e1e15e19aa6150df52af83d33c39d1c27714df90a8",
+            "source_type": "document",
+            "source_url": "https://www.bmi.com/advice/lady_gaga_delivers_dynamic_dance_pop",
+            "title": "Kevin Zimmerman, BMI — Lady Gaga Delivers Dynamic Dance-Pop"
+          }
+        }
+      ],
+      "assertion_id": "sha256:162324d3a500c8d923193e947065fcaa06dca223c8a677a13273fdc71c6c1cfb"
+    },
+    {
+      "source_assertion_id": "gaga_costume_choices_follow_scene_meaning",
+      "statement": {
+        "subject": {
+          "external_id": "person:lady-gaga"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Dans son entretien au Guardian, Gaga a illustré le choix d’une couleur et d’une matière de costume en fonction de ce qu’elle cherche à exprimer dans une scène."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2009-01-21",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "costume"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "visual_design"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:4029cd2748f587191728115b73aa21412aad0efa69a4340d3399059abe0b3c59",
+            "source_type": "document",
+            "source_url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+            "title": "Laura Barton, The Guardian — entretien avec Lady Gaga"
+          }
+        }
+      ],
+      "assertion_id": "sha256:25bd103b3284e733ad1d8dbc08f9bbd1d0abafe5995504fac718a60e2e1ccd4b"
+    },
+    {
+      "source_assertion_id": "gaga_spoken_address_to_new_listeners",
+      "statement": {
+        "subject": {
+          "external_id": "person:lady-gaga"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Gaga a raconté au Guardian qu’en concert elle s’adressait aussi aux personnes qui ne la connaissaient pas encore, juste avant d’interpréter un morceau."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2009-01-21",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "audience"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "stage_address"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:4029cd2748f587191728115b73aa21412aad0efa69a4340d3399059abe0b3c59",
+            "source_type": "document",
+            "source_url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+            "title": "Laura Barton, The Guardian — entretien avec Lady Gaga"
+          }
+        }
+      ],
+      "assertion_id": "sha256:1cc374aeefb403af30b540fc24cd872cad327e1b1eef7cdaac2c9de177b4ed7c"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:4029cd2748f587191728115b73aa21412aad0efa69a4340d3399059abe0b3c59",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:4029cd2748f587191728115b73aa21412aad0efa69a4340d3399059abe0b3c59",
+        "source_type": "document",
+        "source_url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+        "title": "Laura Barton, The Guardian — entretien avec Lady Gaga"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:d84f4603d52a5047cb1d93e1e15e19aa6150df52af83d33c39d1c27714df90a8",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:d84f4603d52a5047cb1d93e1e15e19aa6150df52af83d33c39d1c27714df90a8",
+        "source_type": "document",
+        "source_url": "https://www.bmi.com/advice/lady_gaga_delivers_dynamic_dance_pop",
+        "title": "Kevin Zimmerman, BMI — Lady Gaga Delivers Dynamic Dance-Pop"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:lady-gaga",
+      "cutoff": "2009-05-31"
+    }
+  },
+  "state_id": "sha256:ca1b351c3e810936a63d0d92189d84fa861519bf08ecb0f0d9901030a9b711e4",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "ca1b351c3e810936a63d0d92189d84fa861519bf08ecb0f0d9901030a9b711e4"
+  }
+}

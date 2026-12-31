@@ -1,0 +1,436 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:24Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2007-05-29"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:01847c68be45d89acc7781c753feb14a6bed7163f7eb9eae4dec460ac4254e8b",
+      "source_type": "document",
+      "source_url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+      "title": "Stanford — Discours de remise des diplômes de Steve Jobs"
+    },
+    {
+      "source_id": "source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+      "source_type": "document",
+      "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+      "title": "Apple — Présentation de l’iPhone à Macworld"
+    },
+    {
+      "source_id": "source:ame-artificielle:989417d7f391c2383cd88b3606f193a26b6e2f382b8340f1980ddec710520001",
+      "source_type": "document",
+      "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+      "title": "Apple — Présentation de l’iPhone à Macworld"
+    },
+    {
+      "source_id": "source:ame-artificielle:9b793cc8b1bdb11320e1720f9f5977959b26ecf4517726cf837067f620d6c782",
+      "source_type": "document",
+      "source_url": "https://www.apple.com/newsroom/2005/06/06Apple-to-Use-Intel-Microprocessors-Beginning-in-2006/",
+      "title": "Apple — Annonce de la transition du Mac vers les processeurs Intel"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "apple_intel_developer_transition_kit",
+      "statement": {
+        "subject": {
+          "external_id": "person:steve-jobs"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "En juin 2005, Apple annonce un kit de développement réservé aux membres Select et Premier de son programme développeurs pour préparer des applications compatibles avec les Mac PowerPC et Intel."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2005-06-06",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "developer_access"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "platform_opening"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:9b793cc8b1bdb11320e1720f9f5977959b26ecf4517726cf837067f620d6c782",
+            "source_type": "document",
+            "source_url": "https://www.apple.com/newsroom/2005/06/06Apple-to-Use-Intel-Microprocessors-Beginning-in-2006/",
+            "title": "Apple — Annonce de la transition du Mac vers les processeurs Intel"
+          }
+        }
+      ],
+      "assertion_id": "sha256:de068ba8e4d996e45c61951391211f3196ad0ab4cec3b0550457d02c66d58b98"
+    },
+    {
+      "source_assertion_id": "apple_iphone_announcement",
+      "statement": {
+        "subject": {
+          "external_id": "person:steve-jobs"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Apple présente le 9 janvier 2007 un appareil combinant un téléphone, un baladeur à écran large et un terminal Internet, avec une interface multipoint commandée au doigt."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2007-01-09",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "interface_design"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "personal_computing"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+            "source_type": "document",
+            "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+            "title": "Apple — Présentation de l’iPhone à Macworld"
+          }
+        }
+      ],
+      "assertion_id": "sha256:58fbfeb933d87ca82f8a4dce65a79c72c9ddd84b9b2b5788c3f5936a11e9b58c"
+    },
+    {
+      "source_assertion_id": "apple_iphone_touch_control",
+      "statement": {
+        "subject": {
+          "external_id": "person:steve-jobs"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Lors de l’annonce de l’iPhone, Jobs présente le contrôle au doigt comme un élément central de l’interface. Apple décrit un écran multipoint qui dessert les différents usages du produit."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2007-01-09",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "platform_opening"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "touch_interface"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:989417d7f391c2383cd88b3606f193a26b6e2f382b8340f1980ddec710520001",
+            "source_type": "document",
+            "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+            "title": "Apple — Présentation de l’iPhone à Macworld"
+          }
+        }
+      ],
+      "assertion_id": "sha256:5102e308328c17f70cd898291ea7f8eae3aba9ad441a022ce388899914ba4f0f"
+    },
+    {
+      "source_assertion_id": "apple_iphone_visual_voicemail_use_case",
+      "statement": {
+        "subject": {
+          "external_id": "person:steve-jobs"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Dans sa présentation de l’iPhone, Apple décrit le parcours de consultation d’un message vocal depuis une liste, avec accès direct au message choisi."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2007-01-09",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "platform_opening"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "use_case"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:989417d7f391c2383cd88b3606f193a26b6e2f382b8340f1980ddec710520001",
+            "source_type": "document",
+            "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+            "title": "Apple — Présentation de l’iPhone à Macworld"
+          }
+        }
+      ],
+      "assertion_id": "sha256:327483299675dfc05d6ca93cb09748992b4fe64027507465f0a1c258dd93306e"
+    },
+    {
+      "source_assertion_id": "jobs_calligraphy_macintosh",
+      "statement": {
+        "subject": {
+          "external_id": "person:steve-jobs"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Dans son récit à Stanford, Jobs relie ce qu’il a appris en calligraphie à l’intégration de choix typographiques dans le premier Macintosh."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2005-06-12",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "learning"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "typography"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:01847c68be45d89acc7781c753feb14a6bed7163f7eb9eae4dec460ac4254e8b",
+            "source_type": "document",
+            "source_url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+            "title": "Stanford — Discours de remise des diplômes de Steve Jobs"
+          }
+        }
+      ],
+      "assertion_id": "sha256:ee40ba1babd1a3facf7e00e2507b592b44772efc20be2e4575e32009281e6607"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:01847c68be45d89acc7781c753feb14a6bed7163f7eb9eae4dec460ac4254e8b",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:01847c68be45d89acc7781c753feb14a6bed7163f7eb9eae4dec460ac4254e8b",
+        "source_type": "document",
+        "source_url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+        "title": "Stanford — Discours de remise des diplômes de Steve Jobs"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+        "source_type": "document",
+        "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+        "title": "Apple — Présentation de l’iPhone à Macworld"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:989417d7f391c2383cd88b3606f193a26b6e2f382b8340f1980ddec710520001",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:989417d7f391c2383cd88b3606f193a26b6e2f382b8340f1980ddec710520001",
+        "source_type": "document",
+        "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+        "title": "Apple — Présentation de l’iPhone à Macworld"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:9b793cc8b1bdb11320e1720f9f5977959b26ecf4517726cf837067f620d6c782",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:9b793cc8b1bdb11320e1720f9f5977959b26ecf4517726cf837067f620d6c782",
+        "source_type": "document",
+        "source_url": "https://www.apple.com/newsroom/2005/06/06Apple-to-Use-Intel-Microprocessors-Beginning-in-2006/",
+        "title": "Apple — Annonce de la transition du Mac vers les processeurs Intel"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:steve-jobs",
+      "cutoff": "2007-05-29"
+    }
+  },
+  "state_id": "sha256:e84204eaef39d537b4f6eb3e7f5c0d5f1c360f0714660c6e563546e6fe8bec33",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "e84204eaef39d537b4f6eb3e7f5c0d5f1c360f0714660c6e563546e6fe8bec33"
+  }
+}

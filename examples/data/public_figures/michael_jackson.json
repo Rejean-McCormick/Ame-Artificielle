@@ -1,0 +1,81 @@
+{
+  "person_id": "person:michael-jackson",
+  "name": "Michael Jackson",
+  "knowledge_cutoff": "2009-05-31",
+  "corpus_created_at": "2026-12-31T02:06:24Z",
+  "observations": [
+    {
+      "id": "jackson_oprah_dance_demo",
+      "summary": "Dans l’entretien télévisé du 10 février 1993, Jackson relie un de ses gestes de danse au rythme de la musique. Il montre aussi le moonwalk à Oprah Winfrey.",
+      "source": {
+        "title": "Tom Shales, The Washington Post — compte rendu de Michael Jackson Talks to Oprah",
+        "url": "https://www.washingtonpost.com/archive/lifestyle/1993/02/11/a-night-in-neverland-with-the-president-and-the-king-of-pop/333a8367-bb89-47b8-a235-b520d5b66f05/",
+        "published_on": "1993-02-11"
+      }
+    },
+    {
+      "id": "jackson_o2_addresses_fans",
+      "summary": "Lors de son annonce à l’O2 de Londres, Jackson remercie les fans présents et leur dit qu’il prévoit d’interpréter les morceaux qu’ils souhaitent entendre.",
+      "source": {
+        "title": "Rosie Swash, The Guardian — annonce des concerts de Michael Jackson à l’O2",
+        "url": "https://www.theguardian.com/music/2009/mar/05/michael-jackson-london-o2-shows",
+        "published_on": "2009-03-05"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "jackson_dance_responds_to_rhythm",
+      "statement": "Interrogé par Oprah Winfrey sur un geste de scène, Jackson a expliqué que son mouvement répondait à la musique et à son rythme.",
+      "topics": [
+        "stagecraft",
+        "dance",
+        "movement"
+      ],
+      "source": {
+        "title": "Tom Shales, The Washington Post — propos de Michael Jackson dans son entretien avec Oprah Winfrey",
+        "url": "https://www.washingtonpost.com/archive/lifestyle/1993/02/11/a-night-in-neverland-with-the-president-and-the-king-of-pop/333a8367-bb89-47b8-a235-b520d5b66f05/",
+        "published_on": "1993-02-11"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "jackson_announced_fan_requested_repertoire",
+      "statement": "Le 5 mars 2009, lors de l’annonce de ses concerts londoniens, Jackson a dit qu’il prévoyait d’interpréter les morceaux que ses fans souhaitaient entendre.",
+      "topics": [
+        "audience",
+        "repertoire"
+      ],
+      "source": {
+        "title": "Rosie Swash, The Guardian — propos de Michael Jackson à l’O2",
+        "url": "https://www.theguardian.com/music/2009/mar/05/michael-jackson-london-o2-shows",
+        "published_on": "2009-03-05"
+      },
+      "status": "public_statement"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "jackson_shape_movement_with_rhythm",
+      "label": "Faire répondre le mouvement dansé au rythme",
+      "level": 4,
+      "tendency": "translate_rhythm_into_movement",
+      "agenda": "stagecraft",
+      "knowledge_id": "jackson_dance_responds_to_rhythm",
+      "observation_ids": [
+        "jackson_oprah_dance_demo"
+      ]
+    },
+    {
+      "id": "jackson_consider_audience_repertoire",
+      "label": "Prendre en compte le répertoire attendu par les fans",
+      "level": 5,
+      "tendency": "honor_audience_expectations",
+      "agenda": "audience",
+      "knowledge_id": "jackson_announced_fan_requested_repertoire",
+      "observation_ids": [
+        "jackson_o2_addresses_fans"
+      ]
+    }
+  ]
+}

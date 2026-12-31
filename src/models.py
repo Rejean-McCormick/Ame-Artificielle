@@ -5,11 +5,10 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Any, Dict, Iterable, Mapping, Optional, Sequence, Tuple
 import copy
+import math
 
 
 def _freeze(value: Any) -> Any:
-    if isinstance(value, MappingProxyType):
-        return value
     if isinstance(value, Mapping):
         return MappingProxyType({str(k): _freeze(v) for k, v in value.items()})
     if isinstance(value, (list, tuple)):
@@ -206,18 +205,52 @@ class SoulSnapshot:
         )
 
 
+EVENT_STATUSES = frozenset({"actual", "anticipated", "remembered", "negated"})
+
+
 @dataclass(frozen=True)
 class Stimulus:
+    """Input text and optional resolved concepts, actors and events.
+
+    An event can supply a node_id, status, actor_id/target_id provenance and
+    a mapping of observed scalar features.
+    A missing status leaves the legacy reference unqualified.
+    """
+
     text: str = ""
     concepts: Tuple[Mapping[str, Any], ...] = ()
     actors: Tuple[Mapping[str, Any], ...] = ()
     events: Tuple[Mapping[str, Any], ...] = ()
     context: Mapping[str, Any] = field(default_factory=dict)
 
+    @staticmethod
+    def valid_event_features(features: Any) -> bool:
+        """Require named, JSON-compatible scalar observations or cue values."""
+        return isinstance(features, Mapping) and all(
+            isinstance(name, str) and bool(name.strip()) and (
+                value is None or isinstance(value, (str, bool, int))
+                or (isinstance(value, float) and math.isfinite(value))
+            )
+            for name, value in features.items()
+        )
+
     def __post_init__(self) -> None:
+        events = []
+        for event in self.events:
+            if not isinstance(event, Mapping):
+                raise TypeError("stimulus events must be mappings")
+            status = event.get("status")
+            if status is not None and (not isinstance(status, str) or status not in EVENT_STATUSES):
+                raise ValueError(f"unknown stimulus event status: {status!r}")
+            if "features" in event:
+                features = event["features"]
+                if not self.valid_event_features(features):
+                    raise ValueError("stimulus event features must map names to finite JSON scalar values")
+                event = {**event, "features": dict(features)}
+            events.append(_freeze(event))
         object.__setattr__(self, "concepts", tuple(_freeze(x) for x in self.concepts))
         object.__setattr__(self, "actors", tuple(_freeze(x) for x in self.actors))
-        object.__setattr__(self, "events", tuple(_freeze(x) for x in self.events))
+        object.__setattr__(self, "events", tuple(events))
         object.__setattr__(self, "context", _freeze(self.context))
 
     @classmethod
@@ -283,6 +316,10 @@ class ReactionState:
     intentions: Tuple[Mapping[str, Any], ...]
     reaction_tendencies: Tuple[Mapping[str, Any], ...]
     trace: Mapping[str, Any]
+    integrated_response: Optional[Mapping[str, Any]] = None
+    appraisals: Tuple[Mapping[str, Any], ...] = ()
+    inner_state: Mapping[str, Any] = field(default_factory=dict)
+    response_timing: Mapping[str, float] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "interpretations", tuple(_freeze(x) for x in self.interpretations))
@@ -291,15 +328,23 @@ class ReactionState:
         object.__setattr__(self, "intentions", tuple(_freeze(x) for x in self.intentions))
         object.__setattr__(self, "reaction_tendencies", tuple(_freeze(x) for x in self.reaction_tendencies))
         object.__setattr__(self, "trace", _freeze(self.trace))
+        object.__setattr__(self, "integrated_response", _freeze(self.integrated_response))
+        object.__setattr__(self, "appraisals", tuple(_freeze(x) for x in self.appraisals))
+        object.__setattr__(self, "inner_state", _freeze(self.inner_state))
+        object.__setattr__(self, "response_timing", _freeze(self.response_timing))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "snapshot_id": self.snapshot_id,
             "interpretations": [thaw(x) for x in self.interpretations],
+            "appraisals": [thaw(x) for x in self.appraisals],
+            "inner_state": thaw(self.inner_state),
             "active_nodes": [x.to_dict() for x in self.active_nodes],
             "active_paths": [thaw(x) for x in self.active_paths],
             "affective_state": thaw(self.affective_state),
             "intentions": [thaw(x) for x in self.intentions],
             "reaction_tendencies": [thaw(x) for x in self.reaction_tendencies],
+            "integrated_response": thaw(self.integrated_response),
+            "response_timing": thaw(self.response_timing),
             "trace": thaw(self.trace),
         }

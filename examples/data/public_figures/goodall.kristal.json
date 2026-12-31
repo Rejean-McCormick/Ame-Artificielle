@@ -1,0 +1,399 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:04:37Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2020-02-26"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+      "source_type": "document",
+      "source_url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+      "title": "Université de Cambridge — The climate crisis: towards zero carbon"
+    },
+    {
+      "source_id": "source:ame-artificielle:96fc74557e936f02bc82ab4802841f3c84f92b3abe567e0a25691af69c8c3c19",
+      "source_type": "document",
+      "source_url": "https://time.com/5669043/jane-goodall-climate-change/",
+      "title": "TIME — Tribune de Jane Goodall sur le climat et la conservation"
+    },
+    {
+      "source_id": "source:ame-artificielle:a86c5ae9ef4507678ed4812775121b4c22cf5446f3795c2ab58e08d9299f9e43",
+      "source_type": "document",
+      "source_url": "https://time.com/5192249/jane-goodall-sexism-gender-equality-documentary/",
+      "title": "TIME — Récit de Jane Goodall sur son travail de terrain"
+    },
+    {
+      "source_id": "source:ame-artificielle:d056ff68465b2391a79ef07ea43111bfbe8ea5a7f3a37c2946439037f732b254",
+      "source_type": "document",
+      "source_url": "https://news.lafayette.edu/2013/05/08/transcript-of-jane-goodalls-speech-and-qa-session/",
+      "title": "Lafayette College — Conférence de Jane Goodall et séance de questions-réponses"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "cambridge_zero_film_2020",
+      "statement": {
+        "subject": {
+          "external_id": "person:jane-goodall"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "L’Université de Cambridge présente un film où interviennent Jane Goodall, David Attenborough et des chercheurs de l’université au sujet de l’urgence climatique et des pistes vers le zéro carbone."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2020-02-26",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "cambridge_zero"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "climate"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "conservation"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+            "source_type": "document",
+            "source_url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+            "title": "Université de Cambridge — The climate crisis: towards zero carbon"
+          }
+        }
+      ],
+      "assertion_id": "sha256:f3f9819abb3a7b93386b6ac05f0d1ec54f6933e5620fb5b81222513ce721fc64"
+    },
+    {
+      "source_assertion_id": "goodall_chimpanzee_tool_observation",
+      "statement": {
+        "subject": {
+          "external_id": "person:jane-goodall"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Goodall relate qu’à Gombe, une fois les chimpanzés habitués à sa présence, elle en a vu fabriquer et utiliser des outils pour prélever des termites."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2018-03-09",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "field_observation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "gombe"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "primatology"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:a86c5ae9ef4507678ed4812775121b4c22cf5446f3795c2ab58e08d9299f9e43",
+            "source_type": "document",
+            "source_url": "https://time.com/5192249/jane-goodall-sexism-gender-equality-documentary/",
+            "title": "TIME — Récit de Jane Goodall sur son travail de terrain"
+          }
+        }
+      ],
+      "assertion_id": "sha256:3ccef13a5cd6e73e50cd7773765b9da076ecc7678539a612d4ee424e73c1ad57"
+    },
+    {
+      "source_assertion_id": "goodall_tacare_village_priorities",
+      "statement": {
+        "subject": {
+          "external_id": "person:jane-goodall"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Goodall présente Tacare comme une démarche de conservation autour de Gombe qui a commencé par écouter les priorités des villages en matière d’alimentation, de santé et d’éducation."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2013-05-08",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "community_conservation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "conservation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "gombe"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:d056ff68465b2391a79ef07ea43111bfbe8ea5a7f3a37c2946439037f732b254",
+            "source_type": "document",
+            "source_url": "https://news.lafayette.edu/2013/05/08/transcript-of-jane-goodalls-speech-and-qa-session/",
+            "title": "Lafayette College — Conférence de Jane Goodall et séance de questions-réponses"
+          }
+        }
+      ],
+      "assertion_id": "sha256:2a22d5247b9d701901534764d09db91478887003eb16b5fed49d503bbbed98a5"
+    },
+    {
+      "source_assertion_id": "goodall_youth_choose_projects",
+      "statement": {
+        "subject": {
+          "external_id": "person:jane-goodall"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Goodall indique que Roots & Shoots permet aux jeunes de choisir des projets qui bénéficient aux animaux, aux populations et à l’environnement."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2019-09-12",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "environmental_education"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "youth_participation"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:96fc74557e936f02bc82ab4802841f3c84f92b3abe567e0a25691af69c8c3c19",
+            "source_type": "document",
+            "source_url": "https://time.com/5669043/jane-goodall-climate-change/",
+            "title": "TIME — Tribune de Jane Goodall sur le climat et la conservation"
+          }
+        }
+      ],
+      "assertion_id": "sha256:f6f4f8b0096c8c67eb3461ef6fc4983f6ae4181a349b8d1ae2cda9b27d992b77"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:04:37Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+        "source_type": "document",
+        "source_url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+        "title": "Université de Cambridge — The climate crisis: towards zero carbon"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:96fc74557e936f02bc82ab4802841f3c84f92b3abe567e0a25691af69c8c3c19",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:04:37Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:96fc74557e936f02bc82ab4802841f3c84f92b3abe567e0a25691af69c8c3c19",
+        "source_type": "document",
+        "source_url": "https://time.com/5669043/jane-goodall-climate-change/",
+        "title": "TIME — Tribune de Jane Goodall sur le climat et la conservation"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:a86c5ae9ef4507678ed4812775121b4c22cf5446f3795c2ab58e08d9299f9e43",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:04:37Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:a86c5ae9ef4507678ed4812775121b4c22cf5446f3795c2ab58e08d9299f9e43",
+        "source_type": "document",
+        "source_url": "https://time.com/5192249/jane-goodall-sexism-gender-equality-documentary/",
+        "title": "TIME — Récit de Jane Goodall sur son travail de terrain"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:d056ff68465b2391a79ef07ea43111bfbe8ea5a7f3a37c2946439037f732b254",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:04:37Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:d056ff68465b2391a79ef07ea43111bfbe8ea5a7f3a37c2946439037f732b254",
+        "source_type": "document",
+        "source_url": "https://news.lafayette.edu/2013/05/08/transcript-of-jane-goodalls-speech-and-qa-session/",
+        "title": "Lafayette College — Conférence de Jane Goodall et séance de questions-réponses"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:jane-goodall",
+      "cutoff": "2020-02-26"
+    }
+  },
+  "state_id": "sha256:955bc713d05b73e313478d4b61dad9c1ae011d979651e1818996a6d59ada23b1",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "955bc713d05b73e313478d4b61dad9c1ae011d979651e1818996a6d59ada23b1"
+  }
+}

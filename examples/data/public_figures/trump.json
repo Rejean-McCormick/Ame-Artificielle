@@ -1,0 +1,170 @@
+{
+  "person_id": "person:donald-trump",
+  "name": "Donald Trump",
+  "knowledge_cutoff": "2025-08-18",
+  "corpus_created_at": "2026-12-31T01:51:19Z",
+  "observations": [
+    {
+      "id": "trump_rnc_security_2016",
+      "summary": "À Cleveland, Trump présente les attaques contre la police et le terrorisme comme une crise pour le pays, puis promet de rétablir la sécurité sous le mot d’ordre de la loi et de l’ordre.",
+      "source": {
+        "title": "Discours d’acceptation de l’investiture républicaine à Cleveland, American Presidency Project",
+        "url": "https://www.presidency.ucsb.edu/documents/address-accepting-the-presidential-nomination-the-republican-national-convention-cleveland",
+        "published_on": "2016-07-21"
+      }
+    },
+    {
+      "id": "trump_inaugural_protection_2025",
+      "summary": "Dans son discours d’investiture, Trump présente la frontière sud comme un enjeu de protection nationale et annonce son intention de déclarer l’état d’urgence à la frontière.",
+      "source": {
+        "title": "The Inaugural Address, Maison-Blanche",
+        "url": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+        "published_on": "2025-01-20"
+      }
+    },
+    {
+      "id": "trump_february_talk_conditions_2025",
+      "summary": "Dans sa déclaration après le rendez-vous du 28 février, Trump expose sa propre lecture de l’effet du soutien américain sur le rapport de négociation et pose une condition publique à une nouvelle rencontre avec Zelensky.",
+      "source": {
+        "title": "Statement on the Visit of President Volodymyr Zelenskyy of Ukraine, American Presidency Project",
+        "url": "https://www.presidency.ucsb.edu/documents/statement-the-visit-president-volodymyr-zelenskyy-ukraine",
+        "published_on": "2025-02-28"
+      }
+    },
+    {
+      "id": "trump_august_welcomes_partners_2025",
+      "summary": "Au début de la rencontre bilatérale du 18 août, Trump accueille et remercie publiquement Zelensky, puis indique qu’il rencontrera des dirigeants européens après cet entretien.",
+      "source": {
+        "title": "Rencontre bilatérale avec le président de l’Ukraine, captation publique de la Maison-Blanche",
+        "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-bilateral-meeting-with-the-president-of-ukraine/",
+        "published_on": "2025-08-18"
+      }
+    },
+    {
+      "id": "trump_august_ceasefire_and_talks_2025",
+      "summary": "Interrogé sur un cessez-le-feu, Trump distingue l’arrêt immédiat des combats et la possibilité de poursuivre des négociations de paix pendant les combats. Il évoque aussi une rencontre trilatérale à titre conditionnel.",
+      "source": {
+        "title": "Rencontre bilatérale avec le président de l’Ukraine, captation publique de la Maison-Blanche",
+        "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-bilateral-meeting-with-the-president-of-ukraine/",
+        "published_on": "2025-08-18"
+      }
+    },
+    {
+      "id": "trump_august_security_roles_2025",
+      "summary": "Interrogé sur les garanties de sécurité pour l’Ukraine, Trump place publiquement les Européens en première ligne et annonce une participation américaine, sans détailler sa forme dans cette réponse.",
+      "source": {
+        "title": "Rencontre bilatérale avec le président de l’Ukraine, captation publique de la Maison-Blanche",
+        "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-bilateral-meeting-with-the-president-of-ukraine/",
+        "published_on": "2025-08-18"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "trump_public_security_priority",
+      "statement": "Le 18 août 2025, à propos de la sécurité de l’Ukraine, Trump a déclaré que les Européens seraient en première ligne et que les États-Unis participeraient. La forme précise de l’aide américaine est restée ouverte dans cet échange.",
+      "topics": [
+        "security",
+        "security_guarantees",
+        "ukraine"
+      ],
+      "source": {
+        "title": "Rencontre bilatérale avec le président de l’Ukraine, captation publique de la Maison-Blanche",
+        "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-bilateral-meeting-with-the-president-of-ukraine/",
+        "published_on": "2025-08-18"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "trump_public_conditions_for_renewed_talks",
+      "statement": "Le 28 février 2025, Trump a déclaré publiquement que Zelensky pourrait revenir lorsqu’il serait prêt à chercher la paix. Il a présenté cette condition comme sa position sur la reprise des échanges.",
+      "topics": [
+        "negotiation",
+        "ukraine"
+      ],
+      "source": {
+        "title": "Statement on the Visit of President Volodymyr Zelenskyy of Ukraine, American Presidency Project",
+        "url": "https://www.presidency.ucsb.edu/documents/statement-the-visit-president-volodymyr-zelenskyy-ukraine",
+        "published_on": "2025-02-28"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "trump_public_bilateral_meeting",
+      "statement": "Trump a reçu Zelensky le 18 août 2025 à la Maison-Blanche dans le cadre d’une rencontre bilatérale dont une partie a été diffusée publiquement.",
+      "topics": [
+        "diplomatic_coordination",
+        "ukraine"
+      ],
+      "source": {
+        "title": "Rencontre bilatérale avec le président de l’Ukraine, captation publique de la Maison-Blanche",
+        "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-bilateral-meeting-with-the-president-of-ukraine/",
+        "published_on": "2025-08-18"
+      },
+      "status": "public_record"
+    },
+    {
+      "id": "trump_public_ceasefire_sequence",
+      "statement": "Le 18 août 2025, Trump s’est dit favorable à l’idée d’un cessez-le-feu pour arrêter les morts immédiatement et a déclaré qu’un accord pouvait aussi être négocié sans cessez-le-feu préalable. Il a envisagé, sous condition, une rencontre trilatérale.",
+      "topics": [
+        "ceasefire",
+        "negotiation",
+        "ukraine"
+      ],
+      "source": {
+        "title": "Rencontre bilatérale avec le président de l’Ukraine, captation publique de la Maison-Blanche",
+        "url": "https://www.whitehouse.gov/videos/president-trump-participates-in-a-bilateral-meeting-with-the-president-of-ukraine/",
+        "published_on": "2025-08-18"
+      },
+      "status": "public_statement"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "trump_foreground_protection",
+      "label": "Mettre la protection au premier plan",
+      "level": 9,
+      "tendency": "foreground_security",
+      "agenda": "security",
+      "knowledge_id": "trump_public_security_priority",
+      "observation_ids": [
+        "trump_rnc_security_2016",
+        "trump_inaugural_protection_2025",
+        "trump_august_security_roles_2025"
+      ]
+    },
+    {
+      "id": "trump_frame_negotiating_conditions",
+      "label": "Cadrer les conditions de reprise",
+      "level": 2,
+      "tendency": "frame_bargaining_conditions",
+      "agenda": "negotiation",
+      "knowledge_id": "trump_public_conditions_for_renewed_talks",
+      "observation_ids": [
+        "trump_february_talk_conditions_2025"
+      ]
+    },
+    {
+      "id": "trump_acknowledge_interlocutors",
+      "label": "Accueillir et reconnaître les partenaires",
+      "level": 5,
+      "tendency": "acknowledge_partners",
+      "agenda": "diplomatic_coordination",
+      "knowledge_id": "trump_public_bilateral_meeting",
+      "observation_ids": [
+        "trump_august_welcomes_partners_2025"
+      ]
+    },
+    {
+      "id": "trump_propose_a_negotiating_step",
+      "label": "Proposer une étape de négociation",
+      "level": 6,
+      "tendency": "propose_next_step",
+      "agenda": "ceasefire",
+      "knowledge_id": "trump_public_ceasefire_sequence",
+      "observation_ids": [
+        "trump_august_ceasefire_and_talks_2025"
+      ]
+    }
+  ]
+}

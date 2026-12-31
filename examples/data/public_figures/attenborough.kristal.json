@@ -1,0 +1,299 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:04:37Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2020-02-26"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+      "source_type": "document",
+      "source_url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+      "title": "Université de Cambridge — The climate crisis: towards zero carbon"
+    },
+    {
+      "source_id": "source:ame-artificielle:6546624cb29a1900b718112725c1ed6b194e35527929d7a1e8147ff725e813bb",
+      "source_type": "document",
+      "source_url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+      "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "attenborough_plan_climate_and_nature",
+      "statement": {
+        "subject": {
+          "external_id": "person:david-attenborough"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Attenborough plaide pour une action coordonnée et voit dans les décisions internationales sur le climat, le développement durable et la nature les éléments d’un plan commun."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2019-01-21",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "climate"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "conservation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "coordination"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:6546624cb29a1900b718112725c1ed6b194e35527929d7a1e8147ff725e813bb",
+            "source_type": "document",
+            "source_url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+            "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos"
+          }
+        }
+      ],
+      "assertion_id": "sha256:2c5e20610f4261cc7d97384e47a95564760da2e3fb59a0c0f507161adaf31d1c"
+    },
+    {
+      "source_assertion_id": "attenborough_share_documentary_evidence",
+      "statement": {
+        "subject": {
+          "external_id": "person:david-attenborough"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Attenborough associe la diffusion d’Our Planet à un accès public aux éléments documentaires de la série. Il estime qu’un public qui comprend les enjeux peut soutenir l’action des gouvernements et des entreprises."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2019-01-21",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "documentary"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "evidence"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "public_communication"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:6546624cb29a1900b718112725c1ed6b194e35527929d7a1e8147ff725e813bb",
+            "source_type": "document",
+            "source_url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+            "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos"
+          }
+        }
+      ],
+      "assertion_id": "sha256:7f8d8d44c4c152493c8af343f20d613d8664cd2fca93c4ea5234f6f9cba2e454"
+    },
+    {
+      "source_assertion_id": "cambridge_zero_film_2020",
+      "statement": {
+        "subject": {
+          "external_id": "person:david-attenborough"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "L’Université de Cambridge présente un film où interviennent Jane Goodall, David Attenborough et des chercheurs de l’université au sujet de l’urgence climatique et des pistes vers le zéro carbone."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2020-02-26",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "cambridge_zero"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "climate"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "conservation"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+            "source_type": "document",
+            "source_url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+            "title": "Université de Cambridge — The climate crisis: towards zero carbon"
+          }
+        }
+      ],
+      "assertion_id": "sha256:ee4f67cfd65f5e6d03be293e6656a146e9ab8d9241f77789897ea90875fab34b"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:04:37Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:53d1afb907ab5e376076fcd8620f65c527f4ed79dd504c94febd68d2483fd4b3",
+        "source_type": "document",
+        "source_url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+        "title": "Université de Cambridge — The climate crisis: towards zero carbon"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:6546624cb29a1900b718112725c1ed6b194e35527929d7a1e8147ff725e813bb",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:04:37Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:6546624cb29a1900b718112725c1ed6b194e35527929d7a1e8147ff725e813bb",
+        "source_type": "document",
+        "source_url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+        "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:david-attenborough",
+      "cutoff": "2020-02-26"
+    }
+  },
+  "state_id": "sha256:1e80f8c8371ad290184da7bf8e49bd22496c84464fcb233c45b51648f1bdc59d",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "1e80f8c8371ad290184da7bf8e49bd22496c84464fcb233c45b51648f1bdc59d"
+  }
+}

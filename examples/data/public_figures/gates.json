@@ -1,0 +1,215 @@
+{
+  "person_id": "person:bill-gates",
+  "name": "Bill Gates",
+  "knowledge_cutoff": "2007-05-29",
+  "corpus_created_at": "2026-12-31T02:06:24Z",
+  "response_profile": {
+    "deliberation": 0.55,
+    "competition_sensitivity": 0.8
+  },
+  "observations": [
+    {
+      "id": "gates_ces_2007_connected_experiences",
+      "summary": "Au CES, Gates donne des exemples d’informations et de services qui devraient rester accessibles à travers différents appareils et lieux.",
+      "source": {
+        "title": "Microsoft — Intervention de Bill Gates au CES 2007",
+        "url": "https://news.microsoft.com/speeches/bill-gates-robbie-bach-2007-international-consumer-electronics-show-ces/",
+        "published_on": "2007-01-07"
+      }
+    },
+    {
+      "id": "gates_winhec_2007_partner_devices",
+      "summary": "À WinHEC, Gates présente les possibilités offertes aux fabricants et aux éditeurs autour de la plate-forme Windows, dont Windows Home Server.",
+      "source": {
+        "title": "Microsoft — Intervention de Bill Gates à WinHEC 2007",
+        "url": "https://news.microsoft.com/speeches/bill-gates-windows-hardware-engineering-conference-winhec-2007/",
+        "published_on": "2007-05-15"
+      }
+    },
+    {
+      "id": "gates_wha_2005_priorities",
+      "summary": "À l’Assemblée mondiale de la Santé, Gates relie les écarts d’accès aux solutions existantes aux priorités que sa fondation dit s’être données.",
+      "source": {
+        "title": "Fondation Gates — Discours de Bill Gates à l’Assemblée mondiale de la Santé",
+        "url": "https://www.gatesfoundation.org/stories/bill-gates-2005-world-health-assembly",
+        "published_on": "2005-05-16"
+      }
+    },
+    {
+      "id": "gates_winhec_2006_partner_development_beta",
+      "summary": "À WinHEC, Gates annonce le projet d’une version bêta du kit Windows Live pour permettre aux partenaires de développer du matériel compatible avec ses services.",
+      "source": {
+        "title": "Microsoft — Annonces de WinHEC 2006 pour les partenaires et les clients",
+        "url": "https://news.microsoft.com/source/2006/05/23/microsoft-readies-partners-and-customers-for-next-generation-platforms/",
+        "published_on": "2006-05-23"
+      }
+    },
+    {
+      "id": "gates_winhec_2006_driver_tests",
+      "summary": "À WinHEC, Gates cite les essais menés par les fabricants de pilotes et l’exécution des applications existantes pour expliquer le passage au 64 bits.",
+      "source": {
+        "title": "Microsoft — Intervention de Bill Gates à WinHEC 2006",
+        "url": "https://news.microsoft.com/speeches/bill-gates-winhec-2006/",
+        "published_on": "2006-05-23"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "gates_connected_experiences",
+      "statement": "Gates présente la continuité des usages entre le PC, les téléphones et d’autres appareils comme un problème que le logiciel doit résoudre.",
+      "topics": [
+        "personal_computing",
+        "connected_devices"
+      ],
+      "source": {
+        "title": "Microsoft — Intervention de Bill Gates au CES 2007",
+        "url": "https://news.microsoft.com/speeches/bill-gates-robbie-bach-2007-international-consumer-electronics-show-ces/",
+        "published_on": "2007-01-07"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "gates_windows_partner_platform",
+      "statement": "Gates présente Windows Home Server dans un contexte de matériel et d’applications produits avec des partenaires de l’écosystème Windows.",
+      "topics": [
+        "platform_ecosystem",
+        "connected_devices"
+      ],
+      "source": {
+        "title": "Microsoft — Intervention de Bill Gates à WinHEC 2007",
+        "url": "https://news.microsoft.com/speeches/bill-gates-windows-hardware-engineering-conference-winhec-2007/",
+        "published_on": "2007-05-15"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "gates_health_access_priority",
+      "statement": "Gates déclare que réduire les écarts de santé suppose à la fois de mieux rendre accessibles les solutions existantes et d’investir dans les solutions manquantes.",
+      "topics": [
+        "global_health"
+      ],
+      "source": {
+        "title": "Fondation Gates — Discours de Bill Gates à l’Assemblée mondiale de la Santé",
+        "url": "https://www.gatesfoundation.org/stories/bill-gates-2005-world-health-assembly",
+        "published_on": "2005-05-16"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "apple_iphone_announcement",
+      "statement": "Apple présente le 9 janvier 2007 un appareil combinant un téléphone, un baladeur à écran large et un terminal Internet, avec une interface multipoint commandée au doigt.",
+      "topics": [
+        "personal_computing",
+        "interface_design"
+      ],
+      "source": {
+        "title": "Apple — Présentation de l’iPhone à Macworld",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+        "published_on": "2007-01-09"
+      },
+      "status": "public_record"
+    },
+    {
+      "id": "gates_windows_live_partner_beta",
+      "statement": "En mai 2006, Gates annonce qu’une version bêta du kit Windows Live doit permettre à des partenaires de développer des appareils capables d’utiliser les services de la plate-forme.",
+      "topics": [
+        "platform_opening",
+        "developer_access"
+      ],
+      "source": {
+        "title": "Microsoft — Annonces de WinHEC 2006 pour les partenaires et les clients",
+        "url": "https://news.microsoft.com/source/2006/05/23/microsoft-readies-partners-and-customers-for-next-generation-platforms/",
+        "published_on": "2006-05-23"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "gates_64_bit_compatibility_testing",
+      "statement": "Gates évoque à WinHEC 2006 la compatibilité des applications existantes et les essais que les fabricants de pilotes ont dû mener lors du passage au 64 bits.",
+      "topics": [
+        "platform_opening",
+        "compatibility_testing"
+      ],
+      "source": {
+        "title": "Microsoft — Intervention de Bill Gates à WinHEC 2006",
+        "url": "https://news.microsoft.com/speeches/bill-gates-winhec-2006/",
+        "published_on": "2006-05-23"
+      },
+      "status": "public_statement"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "gates_connect_uses",
+      "label": "Évaluer une proposition selon la continuité des usages qu’elle permet entre appareils",
+      "level": 1,
+      "tendency": "prioritize_connected_software",
+      "agenda": "personal_computing",
+      "knowledge_id": "gates_connected_experiences",
+      "observation_ids": [
+        "gates_ces_2007_connected_experiences"
+      ],
+      "supporting_knowledge_ids": [
+        "apple_iphone_announcement"
+      ]
+    },
+    {
+      "id": "gates_platform_partners",
+      "label": "Situer une proposition dans l’écosystème des constructeurs et des éditeurs",
+      "level": 4,
+      "tendency": "work_through_platform_partners",
+      "agenda": "platform_ecosystem",
+      "knowledge_id": "gates_windows_partner_platform",
+      "observation_ids": [
+        "gates_winhec_2007_partner_devices"
+      ]
+    },
+    {
+      "id": "gates_health_delivery",
+      "label": "Examiner la diffusion des solutions existantes et les besoins de recherche",
+      "level": 6,
+      "tendency": "prioritize_delivery_and_research",
+      "agenda": "global_health",
+      "knowledge_id": "gates_health_access_priority",
+      "observation_ids": [
+        "gates_wha_2005_priorities"
+      ]
+    },
+    {
+      "id": "gates_propose_partner_pilot",
+      "label": "Proposer au partenaire un prototype sur un périmètre convenu",
+      "level": 4,
+      "tendency": "propose_partner_pilot",
+      "agenda": "platform_opening",
+      "knowledge_id": "gates_windows_live_partner_beta",
+      "observation_ids": [
+        "gates_winhec_2006_partner_development_beta",
+        "gates_winhec_2007_partner_devices"
+      ],
+      "when": {
+        "phase": "opening",
+        "partner_requests_access": true,
+        "interface_preserved": true,
+        "prototype_possible": true
+      }
+    },
+    {
+      "id": "gates_request_compatibility_tests",
+      "label": "Demander des essais de compatibilité avant d’élargir l’accès",
+      "level": 1,
+      "tendency": "request_compatibility_tests",
+      "agenda": "platform_opening",
+      "knowledge_id": "gates_64_bit_compatibility_testing",
+      "observation_ids": [
+        "gates_winhec_2006_driver_tests"
+      ],
+      "when": {
+        "phase": "opening",
+        "partner_requests_access": true,
+        "interface_preserved": true,
+        "prototype_possible": true
+      }
+    }
+  ]
+}

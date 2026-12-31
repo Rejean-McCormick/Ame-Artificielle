@@ -1,0 +1,527 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:24Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2007-05-29"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:15b64078eac35293b85b803f9cc5e14b330a41b050f405fe9f23524f21ac30d6",
+      "source_type": "document",
+      "source_url": "https://news.microsoft.com/speeches/bill-gates-robbie-bach-2007-international-consumer-electronics-show-ces/",
+      "title": "Microsoft — Intervention de Bill Gates au CES 2007"
+    },
+    {
+      "source_id": "source:ame-artificielle:5bfca840dd567f487b5569d98949fb1418a8d5f2f2539ebcd23d251a2285bbdf",
+      "source_type": "document",
+      "source_url": "https://www.gatesfoundation.org/stories/bill-gates-2005-world-health-assembly",
+      "title": "Fondation Gates — Discours de Bill Gates à l’Assemblée mondiale de la Santé"
+    },
+    {
+      "source_id": "source:ame-artificielle:6a1aad2f0c072294a56c0b26afc26d697d3c25b0fe3df50c6ee5d14c635f1a57",
+      "source_type": "document",
+      "source_url": "https://news.microsoft.com/source/2006/05/23/microsoft-readies-partners-and-customers-for-next-generation-platforms/",
+      "title": "Microsoft — Annonces de WinHEC 2006 pour les partenaires et les clients"
+    },
+    {
+      "source_id": "source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+      "source_type": "document",
+      "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+      "title": "Apple — Présentation de l’iPhone à Macworld"
+    },
+    {
+      "source_id": "source:ame-artificielle:bb2a89cbd61d7c0539a67e90ab6d149da2bc4ceeddbd87b69ba2e225cc779404",
+      "source_type": "document",
+      "source_url": "https://news.microsoft.com/speeches/bill-gates-windows-hardware-engineering-conference-winhec-2007/",
+      "title": "Microsoft — Intervention de Bill Gates à WinHEC 2007"
+    },
+    {
+      "source_id": "source:ame-artificielle:f1062731473849f09a578b6ec52d8c7f7abf1891e09f4e4a55514d5aa7697b81",
+      "source_type": "document",
+      "source_url": "https://news.microsoft.com/speeches/bill-gates-winhec-2006/",
+      "title": "Microsoft — Intervention de Bill Gates à WinHEC 2006"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "apple_iphone_announcement",
+      "statement": {
+        "subject": {
+          "external_id": "person:bill-gates"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Apple présente le 9 janvier 2007 un appareil combinant un téléphone, un baladeur à écran large et un terminal Internet, avec une interface multipoint commandée au doigt."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2007-01-09",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "interface_design"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "personal_computing"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+            "source_type": "document",
+            "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+            "title": "Apple — Présentation de l’iPhone à Macworld"
+          }
+        }
+      ],
+      "assertion_id": "sha256:054cf22ae2c9e68370651e23f10dd20e5f9e6f2c9bc9deee842ebfd1d1e9554f"
+    },
+    {
+      "source_assertion_id": "gates_64_bit_compatibility_testing",
+      "statement": {
+        "subject": {
+          "external_id": "person:bill-gates"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Gates évoque à WinHEC 2006 la compatibilité des applications existantes et les essais que les fabricants de pilotes ont dû mener lors du passage au 64 bits."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2006-05-23",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "compatibility_testing"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "platform_opening"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:f1062731473849f09a578b6ec52d8c7f7abf1891e09f4e4a55514d5aa7697b81",
+            "source_type": "document",
+            "source_url": "https://news.microsoft.com/speeches/bill-gates-winhec-2006/",
+            "title": "Microsoft — Intervention de Bill Gates à WinHEC 2006"
+          }
+        }
+      ],
+      "assertion_id": "sha256:8de0d7bd33665456093f2f2248b639629cff1c768fcc05eae5549f9080cac73d"
+    },
+    {
+      "source_assertion_id": "gates_connected_experiences",
+      "statement": {
+        "subject": {
+          "external_id": "person:bill-gates"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Gates présente la continuité des usages entre le PC, les téléphones et d’autres appareils comme un problème que le logiciel doit résoudre."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2007-01-07",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "connected_devices"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "personal_computing"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:15b64078eac35293b85b803f9cc5e14b330a41b050f405fe9f23524f21ac30d6",
+            "source_type": "document",
+            "source_url": "https://news.microsoft.com/speeches/bill-gates-robbie-bach-2007-international-consumer-electronics-show-ces/",
+            "title": "Microsoft — Intervention de Bill Gates au CES 2007"
+          }
+        }
+      ],
+      "assertion_id": "sha256:b8e8f3f62122740820a4f67aad4c46cd8bbb9cbea947dda92f079f0c417c7119"
+    },
+    {
+      "source_assertion_id": "gates_health_access_priority",
+      "statement": {
+        "subject": {
+          "external_id": "person:bill-gates"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Gates déclare que réduire les écarts de santé suppose à la fois de mieux rendre accessibles les solutions existantes et d’investir dans les solutions manquantes."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2005-05-16",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "global_health"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:5bfca840dd567f487b5569d98949fb1418a8d5f2f2539ebcd23d251a2285bbdf",
+            "source_type": "document",
+            "source_url": "https://www.gatesfoundation.org/stories/bill-gates-2005-world-health-assembly",
+            "title": "Fondation Gates — Discours de Bill Gates à l’Assemblée mondiale de la Santé"
+          }
+        }
+      ],
+      "assertion_id": "sha256:778a4f0f2c19a51a0cc73bd26b622d5f16ac5e9de0a2c786d7f79e52efb674e7"
+    },
+    {
+      "source_assertion_id": "gates_windows_live_partner_beta",
+      "statement": {
+        "subject": {
+          "external_id": "person:bill-gates"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "En mai 2006, Gates annonce qu’une version bêta du kit Windows Live doit permettre à des partenaires de développer des appareils capables d’utiliser les services de la plate-forme."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2006-05-23",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "developer_access"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "platform_opening"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:6a1aad2f0c072294a56c0b26afc26d697d3c25b0fe3df50c6ee5d14c635f1a57",
+            "source_type": "document",
+            "source_url": "https://news.microsoft.com/source/2006/05/23/microsoft-readies-partners-and-customers-for-next-generation-platforms/",
+            "title": "Microsoft — Annonces de WinHEC 2006 pour les partenaires et les clients"
+          }
+        }
+      ],
+      "assertion_id": "sha256:47e1c8b7987c47a8ccbdf12924f1af4b6e7568feedb0bbd28bfcb69a4808b576"
+    },
+    {
+      "source_assertion_id": "gates_windows_partner_platform",
+      "statement": {
+        "subject": {
+          "external_id": "person:bill-gates"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Gates présente Windows Home Server dans un contexte de matériel et d’applications produits avec des partenaires de l’écosystème Windows."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2007-05-15",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "connected_devices"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "platform_ecosystem"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:bb2a89cbd61d7c0539a67e90ab6d149da2bc4ceeddbd87b69ba2e225cc779404",
+            "source_type": "document",
+            "source_url": "https://news.microsoft.com/speeches/bill-gates-windows-hardware-engineering-conference-winhec-2007/",
+            "title": "Microsoft — Intervention de Bill Gates à WinHEC 2007"
+          }
+        }
+      ],
+      "assertion_id": "sha256:1214820ca820e07c258daa13b921d3695d1fd255fcaf37bd262ba09c04412784"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:15b64078eac35293b85b803f9cc5e14b330a41b050f405fe9f23524f21ac30d6",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:15b64078eac35293b85b803f9cc5e14b330a41b050f405fe9f23524f21ac30d6",
+        "source_type": "document",
+        "source_url": "https://news.microsoft.com/speeches/bill-gates-robbie-bach-2007-international-consumer-electronics-show-ces/",
+        "title": "Microsoft — Intervention de Bill Gates au CES 2007"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:5bfca840dd567f487b5569d98949fb1418a8d5f2f2539ebcd23d251a2285bbdf",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:5bfca840dd567f487b5569d98949fb1418a8d5f2f2539ebcd23d251a2285bbdf",
+        "source_type": "document",
+        "source_url": "https://www.gatesfoundation.org/stories/bill-gates-2005-world-health-assembly",
+        "title": "Fondation Gates — Discours de Bill Gates à l’Assemblée mondiale de la Santé"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:6a1aad2f0c072294a56c0b26afc26d697d3c25b0fe3df50c6ee5d14c635f1a57",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:6a1aad2f0c072294a56c0b26afc26d697d3c25b0fe3df50c6ee5d14c635f1a57",
+        "source_type": "document",
+        "source_url": "https://news.microsoft.com/source/2006/05/23/microsoft-readies-partners-and-customers-for-next-generation-platforms/",
+        "title": "Microsoft — Annonces de WinHEC 2006 pour les partenaires et les clients"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:843a5b6c8a51eefb3a4432fce2e6dc214feda14ecf8fd7c7d1beb22b383a7f13",
+        "source_type": "document",
+        "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+        "title": "Apple — Présentation de l’iPhone à Macworld"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:bb2a89cbd61d7c0539a67e90ab6d149da2bc4ceeddbd87b69ba2e225cc779404",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:bb2a89cbd61d7c0539a67e90ab6d149da2bc4ceeddbd87b69ba2e225cc779404",
+        "source_type": "document",
+        "source_url": "https://news.microsoft.com/speeches/bill-gates-windows-hardware-engineering-conference-winhec-2007/",
+        "title": "Microsoft — Intervention de Bill Gates à WinHEC 2007"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:f1062731473849f09a578b6ec52d8c7f7abf1891e09f4e4a55514d5aa7697b81",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:f1062731473849f09a578b6ec52d8c7f7abf1891e09f4e4a55514d5aa7697b81",
+        "source_type": "document",
+        "source_url": "https://news.microsoft.com/speeches/bill-gates-winhec-2006/",
+        "title": "Microsoft — Intervention de Bill Gates à WinHEC 2006"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:bill-gates",
+      "cutoff": "2007-05-29"
+    }
+  },
+  "state_id": "sha256:f7e6d367f4f4fa8264723a1d0a5a39113af548c3e5f269e4f940237b800ab30e",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "f7e6d367f4f4fa8264723a1d0a5a39113af548c3e5f269e4f940237b800ab30e"
+  }
+}

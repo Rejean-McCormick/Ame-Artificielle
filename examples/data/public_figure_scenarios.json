@@ -1,0 +1,58 @@
+[
+  {
+    "id": "experience-et-mise-en-scene",
+    "title": "Jobs et Lady Gaga, de l’idée à l’expérience",
+    "prompt": "Quand une idée prend forme, comment les éléments de sa présentation peuvent-ils former une seule expérience ?",
+    "participants": ["jobs", "lady_gaga"],
+    "agendas": ["personal_computing", "stagecraft"]
+  },
+  {
+    "id": "diffusion-et-initiative-locale",
+    "title": "Gates et Goodall, l’action à plusieurs échelles",
+    "prompt": "Comment étendre la portée d’une initiative tout en tenant compte de ce que les communautés peuvent décider et mettre en œuvre sur place ?",
+    "participants": ["gates", "goodall"],
+    "agendas": ["global_health", "conservation"]
+  },
+  {
+    "id": "participation-et-verdict",
+    "title": "Mandela et Lévesque, la légitimité d’une décision collective",
+    "prompt": "Comment la participation aux décisions et la reconnaissance du résultat donnent-elles sa légitimité à un processus politique ?",
+    "participants": ["mandela", "levesque"],
+    "agendas": ["democratic_transition", "referendum_response"]
+  },
+  {
+    "id": "attention-du-public",
+    "title": "Jackson et Attenborough face à leur public",
+    "prompt": "Sur quoi s’appuyer devant un public qui arrive avec ses propres attentes ?",
+    "participants": ["michael_jackson", "attenborough"],
+    "agendas": ["audience", "public_communication"]
+  },
+  {
+    "id": "consentement-et-participation",
+    "title": "Obama et Trudeau, la place des parties dans un accord",
+    "prompt": "Qui doit pouvoir prendre part à une décision politique lorsque l’accord envisagé aura des conséquences pour plusieurs parties ?",
+    "participants": ["obama", "trudeau"],
+    "agendas": ["syria", "economic_association"]
+  },
+  {
+    "id": "calendrier-de-l-action",
+    "title": "Trump et Gates, l’urgence et les étapes suivantes",
+    "prompt": "Quand les dommages se poursuivent, quelle action immédiate peut aller de pair avec le travail nécessaire à une solution durable ?",
+    "participants": ["trump", "gates"],
+    "agendas": ["ceasefire", "global_health"]
+  },
+  {
+    "id": "transition-democratique-sud-africaine",
+    "title": "Mandela et de Klerk, la transition démocratique",
+    "prompt": "Quelles conditions donnent sa crédibilité à une transition démocratique pour celles et ceux qui doivent la négocier et vivre sous les nouvelles institutions ?",
+    "participants": ["mandela", "de_klerk"],
+    "agendas": ["democratic_transition", "democratic_transition"]
+  },
+  {
+    "id": "participation-au-reglement-syrien",
+    "title": "Obama et Poutine, les acteurs du règlement en Syrie",
+    "prompt": "Quelles parties doivent participer à la recherche d’un règlement en Syrie et quel rôle leur donner ?",
+    "participants": ["obama", "putin"],
+    "agendas": ["syria", "syria"]
+  }
+]

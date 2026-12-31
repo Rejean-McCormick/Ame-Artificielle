@@ -20,9 +20,20 @@ def render_reaction(
     tendencies = reaction.reaction_tendencies
     interpretations = reaction.interpretations
 
-    if tendencies:
+    if reaction.integrated_response:
+        response = reaction.integrated_response
+        primary, secondary = response["primary"], response["secondary"]
+        main = (
+            f"Réaction intégrée : {response['label']} "
+            f"({primary['tendency']} {primary['score']:.2f}, {secondary['tendency']} {secondary['score']:.2f})."
+        )
+    elif tendencies and tendencies[0]["score"] > 0:
         top = tendencies[0]
-        main = f"Tendance dominante: {top['tendency']} ({float(top['score']):.2f})."
+        tied = [item["tendency"] for item in tendencies if item["score"] == top["score"]]
+        if len(tied) > 1:
+            main = f"Tendances à égalité ({top['score']:.2f}) : {', '.join(tied)}."
+        else:
+            main = f"Tendance dominante: {top['tendency']} ({float(top['score']):.2f})."
     elif interpretations:
         top_i = interpretations[0]
         main = f"Interprétation dominante: {top_i['label'] or top_i['type']} ({float(top_i['activation']):.2f})."

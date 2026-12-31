@@ -19,6 +19,19 @@ def test_trait_projection_is_derived_and_non_mutating():
     assert graph.to_dict() == before
 
 
+def test_trait_projection_can_exclude_hypotheses():
+    graph = SoulGraph(
+        nodes=(
+            SoulNode("observed", "Disposition", properties={"trait_weights": {"openness": 0.2}}),
+            SoulNode("hypothesis", "Disposition", origin="hypothesized_innate",
+                     properties={"trait_weights": {"openness": 0.8, "sociability": -0.4}}),
+        ),
+        edges=(),
+    )
+    assert project_traits(graph) == {"openness": 0.5, "sociability": -0.4}
+    assert project_traits(graph, include_hypothesized=False) == {"openness": 0.2}
+
+
 def test_kristal_round_trip_preserves_soul_graph_content():
     graph = SoulGraph(
         nodes=(SoulNode("a", "Concept", "alpha"), SoulNode("b", "Belief", "beta", origin="acquired")),

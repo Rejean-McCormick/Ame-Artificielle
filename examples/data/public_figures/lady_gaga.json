@@ -1,0 +1,115 @@
+{
+  "person_id": "person:lady-gaga",
+  "name": "Lady Gaga",
+  "knowledge_cutoff": "2009-05-31",
+  "corpus_created_at": "2026-12-31T02:06:24Z",
+  "observations": [
+    {
+      "id": "gaga_bmi_links_costume_and_performance",
+      "summary": "Dans son entretien à BMI, Gaga décrit un travail où le costume de scène est envisagé dès l’écriture, avec la musique et l’art de la performance.",
+      "source": {
+        "title": "Kevin Zimmerman, BMI — Lady Gaga Delivers Dynamic Dance-Pop",
+        "url": "https://www.bmi.com/advice/lady_gaga_delivers_dynamic_dance_pop",
+        "published_on": "2008-12-10"
+      }
+    },
+    {
+      "id": "gaga_guardian_addresses_new_audiences",
+      "summary": "Gaga raconte à Laura Barton qu’elle interpellait en concert aussi bien les spectateurs qui la connaissaient que ceux qui la découvraient, avant de chanter.",
+      "source": {
+        "title": "Laura Barton, The Guardian — entretien avec Lady Gaga",
+        "url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+        "published_on": "2009-01-21"
+      }
+    },
+    {
+      "id": "gaga_guardian_costume_example",
+      "summary": "Pour expliquer sa méthode, Gaga donne l’exemple d’un manteau rouge dont elle choisirait la nuance et la matière en fonction de ce que la scène doit exprimer.",
+      "source": {
+        "title": "Laura Barton, The Guardian — entretien avec Lady Gaga",
+        "url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+        "published_on": "2009-01-21"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "gaga_costume_and_music_designed_together",
+      "statement": "Gaga a expliqué à BMI qu’elle pense aux costumes de scène pendant l’écriture et qu’elle travaille la musique, la mode et la performance comme les éléments d’un même spectacle.",
+      "topics": [
+        "stagecraft",
+        "costume",
+        "performance_art"
+      ],
+      "source": {
+        "title": "Kevin Zimmerman, BMI — Lady Gaga Delivers Dynamic Dance-Pop",
+        "url": "https://www.bmi.com/advice/lady_gaga_delivers_dynamic_dance_pop",
+        "published_on": "2008-12-10"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "gaga_spoken_address_to_new_listeners",
+      "statement": "Gaga a raconté au Guardian qu’en concert elle s’adressait aussi aux personnes qui ne la connaissaient pas encore, juste avant d’interpréter un morceau.",
+      "topics": [
+        "audience",
+        "stage_address"
+      ],
+      "source": {
+        "title": "Laura Barton, The Guardian — entretien avec Lady Gaga",
+        "url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+        "published_on": "2009-01-21"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "gaga_costume_choices_follow_scene_meaning",
+      "statement": "Dans son entretien au Guardian, Gaga a illustré le choix d’une couleur et d’une matière de costume en fonction de ce qu’elle cherche à exprimer dans une scène.",
+      "topics": [
+        "visual_design",
+        "costume"
+      ],
+      "source": {
+        "title": "Laura Barton, The Guardian — entretien avec Lady Gaga",
+        "url": "https://www.theguardian.com/music/2009/jan/21/lady-gaga-interview-fame",
+        "published_on": "2009-01-21"
+      },
+      "status": "public_statement"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "gaga_design_performance_and_costume",
+      "label": "Concevoir ensemble le costume et la performance",
+      "level": 8,
+      "tendency": "compose_visual_performance",
+      "agenda": "stagecraft",
+      "knowledge_id": "gaga_costume_and_music_designed_together",
+      "observation_ids": [
+        "gaga_bmi_links_costume_and_performance"
+      ]
+    },
+    {
+      "id": "gaga_open_to_new_listeners",
+      "label": "S’adresser à ceux qui découvrent le spectacle",
+      "level": 4,
+      "tendency": "address_unfamiliar_audience",
+      "agenda": "audience",
+      "knowledge_id": "gaga_spoken_address_to_new_listeners",
+      "observation_ids": [
+        "gaga_guardian_addresses_new_audiences"
+      ]
+    },
+    {
+      "id": "gaga_match_costume_to_scene",
+      "label": "Choisir la couleur et la matière selon la scène",
+      "level": 2,
+      "tendency": "match_costume_to_scene",
+      "agenda": "visual_design",
+      "knowledge_id": "gaga_costume_choices_follow_scene_meaning",
+      "observation_ids": [
+        "gaga_guardian_costume_example"
+      ]
+    }
+  ]
+}

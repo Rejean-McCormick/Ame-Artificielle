@@ -1,0 +1,102 @@
+{
+  "person_id": "person:vladimir-putin",
+  "name": "Vladimir Poutine",
+  "knowledge_cutoff": "2015-09-28",
+  "corpus_created_at": "2026-12-31T01:52:59Z",
+  "observations": [
+    {
+      "id": "putin_unga_2015_syrian_authorities",
+      "summary": "Dans son allocution à l’ONU, Poutine critique le refus de coopérer avec les autorités syriennes et leurs forces dans la lutte contre l’organisation État islamique.",
+      "source": {
+        "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25",
+        "url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+        "published_on": "2015-09-28"
+      }
+    },
+    {
+      "id": "putin_unga_2015_coordination",
+      "summary": "Poutine propose d’examiner au niveau ministériel un projet de résolution pour coordonner l’action des parties qui combattent l’organisation État islamique.",
+      "source": {
+        "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25",
+        "url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+        "published_on": "2015-09-28"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "putin_syrian_authorities_role",
+      "statement": "Poutine plaide pour associer les autorités syriennes et leurs forces armées à la coopération contre l’organisation État islamique en Syrie.",
+      "topics": [
+        "syria",
+        "syrian_authorities",
+        "assad",
+        "counterterrorism"
+      ],
+      "source": {
+        "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25",
+        "url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+        "published_on": "2015-09-28"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "putin_un_coordination_draft",
+      "statement": "Poutine propose de discuter d’un projet de résolution qui organiserait la coordination des forces opposées à l’organisation État islamique selon les principes de la Charte des Nations Unies.",
+      "topics": [
+        "syria",
+        "deescalation",
+        "united_nations",
+        "coordination"
+      ],
+      "source": {
+        "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25",
+        "url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+        "published_on": "2015-09-28"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "unsc_2118_geneva",
+      "statement": "La résolution 2118 du Conseil de sécurité appelle à une conférence internationale sur la Syrie pour mettre en œuvre le communiqué de Genève.",
+      "topics": [
+        "syria",
+        "deescalation"
+      ],
+      "source": {
+        "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17",
+        "url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+        "published_on": "2013-09-27"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "putin_assert_syrian_participation",
+      "label": "Défendre la participation des autorités syriennes à l’effort commun",
+      "level": 6,
+      "tendency": "include_syrian_authorities",
+      "agenda": "syria",
+      "knowledge_id": "putin_syrian_authorities_role",
+      "observation_ids": [
+        "putin_unga_2015_syrian_authorities"
+      ]
+    },
+    {
+      "id": "putin_propose_un_framework",
+      "label": "Proposer un cadre de discussion et de coordination au Conseil de sécurité",
+      "level": 4,
+      "tendency": "propose_un_coordination",
+      "agenda": "deescalation",
+      "knowledge_id": "putin_un_coordination_draft",
+      "observation_ids": [
+        "putin_unga_2015_coordination"
+      ],
+      "reply_to": "explore_diplomatic_cooperation",
+      "supporting_knowledge_ids": [
+        "unsc_2118_geneva"
+      ]
+    }
+  ]
+}

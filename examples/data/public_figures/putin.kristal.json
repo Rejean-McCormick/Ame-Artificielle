@@ -1,0 +1,308 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T01:52:59Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2015-09-28"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:3f4055ba0ad8782eb7eeaca66b8ad408902bf3390d49c3bdad70efb1f1f1fce3",
+      "source_type": "document",
+      "source_url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+      "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25"
+    },
+    {
+      "source_id": "source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+      "source_type": "document",
+      "source_url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+      "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "putin_syrian_authorities_role",
+      "statement": {
+        "subject": {
+          "external_id": "person:vladimir-putin"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Poutine plaide pour associer les autorités syriennes et leurs forces armées à la coopération contre l’organisation État islamique en Syrie."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2015-09-28",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "assad"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "counterterrorism"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "syria"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "syrian_authorities"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:3f4055ba0ad8782eb7eeaca66b8ad408902bf3390d49c3bdad70efb1f1f1fce3",
+            "source_type": "document",
+            "source_url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+            "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25"
+          }
+        }
+      ],
+      "assertion_id": "sha256:e87fdc6f12bd66f0df85f1d238da9b9c197ff906be721e8b7ca86c2ef29c142b"
+    },
+    {
+      "source_assertion_id": "putin_un_coordination_draft",
+      "statement": {
+        "subject": {
+          "external_id": "person:vladimir-putin"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Poutine propose de discuter d’un projet de résolution qui organiserait la coordination des forces opposées à l’organisation État islamique selon les principes de la Charte des Nations Unies."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2015-09-28",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "coordination"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "deescalation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "syria"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "united_nations"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:3f4055ba0ad8782eb7eeaca66b8ad408902bf3390d49c3bdad70efb1f1f1fce3",
+            "source_type": "document",
+            "source_url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+            "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25"
+          }
+        }
+      ],
+      "assertion_id": "sha256:9a538bd43753916c5654a39c9493457f7a3322cfa7519e676abff4ca2f64983c"
+    },
+    {
+      "source_assertion_id": "unsc_2118_geneva",
+      "statement": {
+        "subject": {
+          "external_id": "person:vladimir-putin"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "La résolution 2118 du Conseil de sécurité appelle à une conférence internationale sur la Syrie pour mettre en œuvre le communiqué de Genève."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2013-09-27",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "deescalation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "syria"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+            "source_type": "document",
+            "source_url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+            "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17"
+          }
+        }
+      ],
+      "assertion_id": "sha256:1f771401522dd98c858b1bbf0b2b191ebb511ad15ee99cc5ec4c95e2e0fb77e5"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:3f4055ba0ad8782eb7eeaca66b8ad408902bf3390d49c3bdad70efb1f1f1fce3",
+      "event_type": "created",
+      "created_at": "2026-12-31T01:52:59Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:3f4055ba0ad8782eb7eeaca66b8ad408902bf3390d49c3bdad70efb1f1f1fce3",
+        "source_type": "document",
+        "source_url": "https://documents.un.org/doc/undoc/gen/n15/292/65/pdf/n1529265.pdf#page=25",
+        "title": "Nations Unies — Allocution de Vladimir Poutine, procès-verbal A/70/PV.13, p. 25"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+      "event_type": "created",
+      "created_at": "2026-12-31T01:52:59Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+        "source_type": "document",
+        "source_url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+        "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:vladimir-putin",
+      "cutoff": "2015-09-28"
+    }
+  },
+  "state_id": "sha256:48fc464d3015de3815a85ab3650529367d30878dd5f673990ab70cd5e8f5480b",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "48fc464d3015de3815a85ab3650529367d30878dd5f673990ab70cd5e8f5480b"
+  }
+}

@@ -13,6 +13,22 @@ Utiliser Kristal v5 pour rendre un Soul Snapshot :
 
 Kristal ne calcule pas la psychologie. Le Soul Causal Engine le fait.
 
+## Corpus de connaissances des gabarits publics
+
+Un gabarit associe deux artefacts. Le Soul Snapshot contient les dispositions de réaction proposées à partir d'observations publiques datées. Le corpus de connaissances est un `Structured Epistemic State` Kristal v5 distinct. Il conserve les assertions, leurs sources et le statut public de ce qu'elles rapportent. La relation entre une observation et un mécanisme du profil reste une hypothèse d'auteur.
+
+Chaque corpus appartient à un seul gabarit et porte une date de coupure. Les assertions sélectionnées par sujet doivent être disponibles à cette date pour activer le mécanisme correspondant. Le moteur reçoit leurs identifiants dans le graphe et leurs indices de disponibilité dans le stimulus. Une règle peut exiger sa référence principale et des références d'appui. Le modèle représente ainsi les informations qu'on choisit de rendre accessibles au personnage pour la scène, avec une provenance vérifiable.
+
+Dans une rencontre simulée, l'autre participant fournit une nouvelle observation de dialogue. Une règle qui déclare `reply_to` attend cette proposition avant de s'activer. Son propre corpus reste attaché à son profil. Dans la démo du 28 septembre 2015, le cadrage utilise les deux allocutions publiques à l'ONU et la scène est explicitement fictive. [Gabarits et corpus](../examples/data/public_figures/) · [Démo](../examples/public_figures_meeting.py)
+
+Un mécanisme peut aussi déclarer `when` avec les faits de scène qu’il exige. L’appel à `advance_discussion(observations=…)` rapporte ces faits sous des clés `fact:` dans la trace. Les observations précédentes restent disponibles tant que le tour poursuit la même `occurrence_id`. Chaque fait attendu doit être présent et correspondre à la valeur déclarée. La scène Jobs–Gates utilise cette API pour conserver les conditions du départ et transmettre une proposition effectivement sélectionnée au tour de réponse. [Scène Jobs–Gates](../examples/jobs_gates_platform.py)
+
+```bash
+python -X utf8 -m examples.public_figures_meeting --export-kristals
+```
+
+Cette commande découvre les gabarits éditables de la bibliothèque et régénère leurs corpus `*.kristal.json`. Le chargement vérifie que chaque corpus matérialisé correspond exactement à sa source éditoriale. `corpus_created_at` date la version éditoriale et `knowledge_cutoff` fixe l'horizon historique de la simulation. Le profil documentaire du corpus et l'adaptateur historique du Soul Graph ont des formats et fonctions distincts.
+
 ---
 
 ## 2. Boundary

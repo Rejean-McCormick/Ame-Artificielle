@@ -10,9 +10,12 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Mapping, Optional, Sequence
 
 from .activation import ActivationConfig, run_activation
-from .models import ReactionState, SoulEdge, SoulGraph, SoulNode, SoulSnapshot, Stimulus
-from .projections import project_traits
+from .inner_state import normalize_inner_profile
+from .models import SoulEdge, SoulNode, SoulSnapshot, Stimulus, thaw
+from .projections import project_behavioral_signature, project_traits
 from .renderer import render_reaction
+from .response_timing import normalize_response_profile
+from .scene import SceneState
 from .soul_graph import make_edge_id, make_graph, make_node_id, make_snapshot
 
 
@@ -105,14 +108,40 @@ class ArtificialSoulEngine:
                 context=stim.context,
             )
 
+        reaction_data = reaction.to_dict()
         return {
             "text": text,
-            "reaction_state": reaction.to_dict(),
-            "trace": reaction.to_dict()["trace"],
+            "reaction_state": reaction_data,
+            "trace": thaw(reaction.trace),
             "safety": safety_info,
             "snapshot_id": snap.snapshot_id,
             "snapshot_unchanged": before == after,
         }
+
+    def start_scene(self, *, snapshot: SoulSnapshot) -> SceneState:
+        """Start a temporary scene bound to one biographical snapshot."""
+        if not isinstance(snapshot, SoulSnapshot):
+            raise TypeError("snapshot must be a SoulSnapshot")
+        return SceneState(snapshot_id=snapshot.snapshot_id)
+
+    def advance_scene(
+        self,
+        *,
+        snapshot: SoulSnapshot,
+        scene: SceneState,
+        stimulus: Stimulus | str | Mapping[str, Any],
+        render: Optional[bool] = None,
+        apply_safety: Optional[bool] = None,
+    ) -> SceneState:
+        """Apply observations, recompute the reaction and return a new scene state."""
+        if not isinstance(snapshot, SoulSnapshot) or not isinstance(scene, SceneState):
+            raise TypeError("advance_scene requires a SoulSnapshot and a SceneState")
+        if scene.snapshot_id != snapshot.snapshot_id:
+            raise ValueError("a scene must be advanced with its original snapshot")
+
+        effective, changes = scene.prepare_turn(Stimulus.coerce(stimulus))
+        reaction = self.react(snapshot=snapshot, stimulus=effective, render=render, apply_safety=apply_safety)
+        return scene.with_turn(effective, reaction, changes)
 
     def build_snapshot(
         self,
@@ -123,10 +152,17 @@ class ArtificialSoulEngine:
         valid_during: Mapping[str, Any] | None = None,
         source_snapshot_ref: str | None = None,
         metadata: Mapping[str, Any] | None = None,
+        inner_profile: Mapping[str, Any] | None = None,
+        response_profile: Mapping[str, float] | None = None,
     ) -> SoulSnapshot:
         ns = tuple(n if isinstance(n, SoulNode) else SoulNode.from_dict(n) for n in nodes)
         es = tuple(e if isinstance(e, SoulEdge) else SoulEdge.from_dict(e) for e in edges)
-        graph = make_graph(ns, es)
+        graph_metadata = {}
+        if inner_profile is not None:
+            graph_metadata["inner_profile"] = normalize_inner_profile(inner_profile)
+        if response_profile is not None:
+            graph_metadata["response_profile"] = normalize_response_profile(response_profile)
+        graph = make_graph(ns, es, metadata=graph_metadata)
         return make_snapshot(
             person_id=person_id,
             graph=graph,
@@ -134,6 +170,20 @@ class ArtificialSoulEngine:
             source_snapshot_ref=source_snapshot_ref,
             metadata=metadata,
         )
+
+    def behavioral_signature(
+        self,
+        *,
+        snapshot: SoulSnapshot,
+        situations: Mapping[str, Stimulus | str | Mapping[str, Any]],
+    ) -> Dict[str, Any]:
+        """Summarize the same snapshot's simulated reactions to named situations."""
+        config = self.config.activation_config()
+        reactions = {
+            name: run_activation(snapshot, Stimulus.coerce(stimulus), config)
+            for name, stimulus in situations.items()
+        }
+        return project_behavioral_signature(reactions)
 
     def build_state_from_identity(
         self,
@@ -198,5 +248,5 @@ class ArtificialSoulEngine:
         )
 
     @staticmethod
-    def project_trait_vector(snapshot: SoulSnapshot) -> Dict[str, float]:
-        return project_traits(snapshot.graph)
+    def project_trait_vector(snapshot: SoulSnapshot, *, include_hypothesized: bool = True) -> Dict[str, float]:
+        return project_traits(snapshot.graph, include_hypothesized=include_hypothesized)

@@ -1,0 +1,308 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T01:52:59Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2015-09-28"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+      "source_type": "document",
+      "source_url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+      "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17"
+    },
+    {
+      "source_id": "source:ame-artificielle:d3768cb7855bab796b6eb6a303d0066d35a089997c4b67a06e666170ef465b36",
+      "source_type": "document",
+      "source_url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+      "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "obama_cooperation_offer",
+      "statement": {
+        "subject": {
+          "external_id": "person:barack-obama"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Obama indique que les États-Unis sont prêts à travailler avec la Russie et l’Iran pour chercher un règlement du conflit syrien."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2015-09-28",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "deescalation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "diplomacy"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "iran"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "russia"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "syria"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:d3768cb7855bab796b6eb6a303d0066d35a089997c4b67a06e666170ef465b36",
+            "source_type": "document",
+            "source_url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+            "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies"
+          }
+        }
+      ],
+      "assertion_id": "sha256:e56de875a80daccd2a96913e7b24b45ae396eecc826c4985921945d57f09232f"
+    },
+    {
+      "source_assertion_id": "obama_inclusive_transition",
+      "statement": {
+        "subject": {
+          "external_id": "person:barack-obama"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Obama préconise pour la Syrie une transition organisée vers une direction sans Bachar al-Assad et un gouvernement inclusif."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2015-09-28",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "assad"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "political_transition"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "syria"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:d3768cb7855bab796b6eb6a303d0066d35a089997c4b67a06e666170ef465b36",
+            "source_type": "document",
+            "source_url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+            "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies"
+          }
+        }
+      ],
+      "assertion_id": "sha256:2373f07671f835752d2a825bb3a8afc07a1a95e790b30d2389fdd1b3f46528fa"
+    },
+    {
+      "source_assertion_id": "unsc_2118_geneva",
+      "statement": {
+        "subject": {
+          "external_id": "person:barack-obama"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_record"
+        },
+        "object": {
+          "kind": "string",
+          "value": "La résolution 2118 du Conseil de sécurité appelle à une conférence internationale sur la Syrie pour mettre en œuvre le communiqué de Genève."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2013-09-27",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "deescalation"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "syria"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+            "source_type": "document",
+            "source_url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+            "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17"
+          }
+        }
+      ],
+      "assertion_id": "sha256:3fb3b6840820b4959007fac39df3c18040752a90d2fc2462749a93bd1845ad98"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+      "event_type": "created",
+      "created_at": "2026-12-31T01:52:59Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:8dac574e48bba987f67eb8b34b2921e098bbaea5d56402d2090a013aafd0c126",
+        "source_type": "document",
+        "source_url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+        "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:d3768cb7855bab796b6eb6a303d0066d35a089997c4b67a06e666170ef465b36",
+      "event_type": "created",
+      "created_at": "2026-12-31T01:52:59Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:d3768cb7855bab796b6eb6a303d0066d35a089997c4b67a06e666170ef465b36",
+        "source_type": "document",
+        "source_url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+        "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:barack-obama",
+      "cutoff": "2015-09-28"
+    }
+  },
+  "state_id": "sha256:eec04eaacf97f1d013a99075420a263bcdfd29fb6339096de83a084d75bca342",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "eec04eaacf97f1d013a99075420a263bcdfd29fb6339096de83a084d75bca342"
+  }
+}

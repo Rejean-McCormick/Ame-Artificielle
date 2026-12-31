@@ -1,0 +1,82 @@
+{
+  "person_id": "person:david-attenborough",
+  "name": "David Attenborough",
+  "knowledge_cutoff": "2020-02-26",
+  "corpus_created_at": "2026-12-31T02:04:37Z",
+  "observations": [
+    {
+      "id": "attenborough_davos_2019_collective_plan",
+      "summary": "À Davos, Attenborough appelle à des mesures concrètes et rapproche les décisions attendues aux Nations Unies sur le climat, le développement durable et la protection de la nature.",
+      "source": {
+        "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos",
+        "url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+        "published_on": "2019-01-21"
+      }
+    },
+    {
+      "id": "attenborough_davos_2019_public_evidence",
+      "summary": "Dans la même allocution, Attenborough annonce la diffusion internationale d’Our Planet et indique que les éléments sur lesquels la série s’appuie seront accessibles en ligne par l’intermédiaire du WWF.",
+      "source": {
+        "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos",
+        "url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+        "published_on": "2019-01-21"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "attenborough_plan_climate_and_nature",
+      "statement": "Attenborough plaide pour une action coordonnée et voit dans les décisions internationales sur le climat, le développement durable et la nature les éléments d’un plan commun.",
+      "topics": ["conservation", "climate", "coordination"],
+      "source": {
+        "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos",
+        "url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+        "published_on": "2019-01-21"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "attenborough_share_documentary_evidence",
+      "statement": "Attenborough associe la diffusion d’Our Planet à un accès public aux éléments documentaires de la série. Il estime qu’un public qui comprend les enjeux peut soutenir l’action des gouvernements et des entreprises.",
+      "topics": ["public_communication", "documentary", "evidence"],
+      "source": {
+        "title": "Forum économique mondial — Allocution de David Attenborough aux Crystal Awards de Davos",
+        "url": "https://www.weforum.org/stories/nature-and-biodiversity/david-attenborough-transcript-from-crystal-award-speech",
+        "published_on": "2019-01-21"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "cambridge_zero_film_2020",
+      "statement": "L’Université de Cambridge présente un film où interviennent Jane Goodall, David Attenborough et des chercheurs de l’université au sujet de l’urgence climatique et des pistes vers le zéro carbone.",
+      "topics": ["conservation", "climate", "cambridge_zero"],
+      "source": {
+        "title": "Université de Cambridge — The climate crisis: towards zero carbon",
+        "url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+        "published_on": "2020-02-26"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "attenborough_coordinate_conservation",
+      "label": "Bâtir un plan commun qui relie climat, biodiversité et développement durable",
+      "level": 1,
+      "tendency": "coordinate_practical_conservation_plan",
+      "agenda": "conservation",
+      "knowledge_id": "attenborough_plan_climate_and_nature",
+      "observation_ids": ["attenborough_davos_2019_collective_plan"],
+      "supporting_knowledge_ids": ["cambridge_zero_film_2020"]
+    },
+    {
+      "id": "attenborough_show_public_evidence",
+      "label": "Présenter les enjeux de conservation par des documentaires accompagnés de preuves accessibles au public",
+      "level": 3,
+      "tendency": "show_conservation_evidence_to_the_public",
+      "agenda": "public_communication",
+      "knowledge_id": "attenborough_share_documentary_evidence",
+      "observation_ids": ["attenborough_davos_2019_public_evidence"]
+    }
+  ]
+}

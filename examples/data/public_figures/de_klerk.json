@@ -1,0 +1,99 @@
+{
+  "person_id": "person:frederik-willem-de-klerk",
+  "name": "Frederik Willem de Klerk",
+  "knowledge_cutoff": "1993-12-10",
+  "corpus_created_at": "2026-12-31T02:06:22Z",
+  "observations": [
+    {
+      "id": "de_klerk_oslo_constitution",
+      "summary": "À Oslo, de Klerk cite la protection des droits et une cour constitutionnelle indépendante parmi les garanties discutées au Parlement.",
+      "source": {
+        "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)",
+        "url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+        "published_on": "1993-12-10"
+      }
+    },
+    {
+      "id": "de_klerk_oslo_concurrence",
+      "summary": "De Klerk rappelle ses désaccords avec Mandela et évoque la campagne électorale à venir dans le cadre négocié.",
+      "source": {
+        "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)",
+        "url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+        "published_on": "1993-12-10"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "de_klerk_constitutional_safeguards",
+      "statement": "De Klerk présente la Constitution de transition alors discutée comme un cadre de paix fondé sur une déclaration des droits, un juge constitutionnel indépendant et un partage des pouvoirs.",
+      "topics": [
+        "democratic_transition",
+        "constitution",
+        "institutional_safeguards"
+      ],
+      "source": {
+        "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)",
+        "url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+        "published_on": "1993-12-10"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "de_klerk_negotiated_competition",
+      "statement": "De Klerk présente la compétition électorale avec Mandela comme compatible avec les règles et les garanties issues de la négociation.",
+      "topics": [
+        "electoral_competition",
+        "negotiation",
+        "peacebuilding"
+      ],
+      "source": {
+        "title": "Frederik Willem de Klerk — Allocution de réception du prix Nobel de la paix à Oslo (South African History Online)",
+        "url": "https://sahistory.org.za/archive/state-president-fw-de-klerk-nobel-peace-prize-acceptance-speech-oslo-norway-10-december",
+        "published_on": "1993-12-10"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "nobel_joint_award_1993",
+      "statement": "Nelson Mandela et Frederik Willem de Klerk reçoivent conjointement le prix Nobel de la paix à Oslo le 10 décembre 1993.",
+      "topics": [
+        "democratic_transition",
+        "nobel_ceremony"
+      ],
+      "source": {
+        "title": "INA — Remise du prix Nobel de la paix à Nelson Mandela et Frederik Willem de Klerk à Oslo",
+        "url": "https://www.youtube.com/watch?v=D5Y3pQPH_o4",
+        "published_on": "1993-12-10"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "de_klerk_list_guarantees",
+      "label": "Exposer les garanties constitutionnelles du processus de transition",
+      "level": 1,
+      "tendency": "outline_constitutional_safeguards",
+      "agenda": "democratic_transition",
+      "knowledge_id": "de_klerk_constitutional_safeguards",
+      "observation_ids": [
+        "de_klerk_oslo_constitution"
+      ],
+      "supporting_knowledge_ids": [
+        "nobel_joint_award_1993"
+      ]
+    },
+    {
+      "id": "de_klerk_recognize_rivalry",
+      "label": "Reconnaître les désaccords et situer la compétition électorale dans le cadre négocié",
+      "level": 4,
+      "tendency": "frame_competition_within_agreement",
+      "agenda": "electoral_competition",
+      "knowledge_id": "de_klerk_negotiated_competition",
+      "observation_ids": [
+        "de_klerk_oslo_concurrence"
+      ]
+    }
+  ]
+}

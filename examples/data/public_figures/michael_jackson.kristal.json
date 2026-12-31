@@ -1,0 +1,217 @@
+{
+  "schema_version": "5.0",
+  "artifact_type": "structured_epistemic_state",
+  "artifact_status": "working",
+  "created_at": "2026-12-31T02:06:24Z",
+  "created_by": {
+    "agent_id": "agent:ame-artificielle:knowledge-builder",
+    "name": "Âme Artificielle",
+    "agent_type": "system"
+  },
+  "canonicalization_profile": "kristal.v5:jcs-rfc8785",
+  "canonicalization_version": "1",
+  "hash_target_policy": {
+    "exclude_fields": [
+      "state_id",
+      "content_hash",
+      "signatures"
+    ],
+    "notes": "The creation time of the editorial version is fixed in its input and included in its hash."
+  },
+  "scope": {
+    "domain": "culture",
+    "subdomain": "public-persona-knowledge",
+    "time_window": "2009-05-31"
+  },
+  "source_refs": [
+    {
+      "source_id": "source:ame-artificielle:02b2a1682c337835773c4df7349b7f88d5f8deeb7eaf6e4d385d0fa58e6652de",
+      "source_type": "document",
+      "source_url": "https://www.theguardian.com/music/2009/mar/05/michael-jackson-london-o2-shows",
+      "title": "Rosie Swash, The Guardian — propos de Michael Jackson à l’O2"
+    },
+    {
+      "source_id": "source:ame-artificielle:40812953771eb4ad1a94bee8ed35303557f5e62cc99293df87b0938eb0e41bd0",
+      "source_type": "document",
+      "source_url": "https://www.washingtonpost.com/archive/lifestyle/1993/02/11/a-night-in-neverland-with-the-president-and-the-king-of-pop/333a8367-bb89-47b8-a235-b520d5b66f05/",
+      "title": "Tom Shales, The Washington Post — propos de Michael Jackson dans son entretien avec Oprah Winfrey"
+    }
+  ],
+  "assertions": [
+    {
+      "source_assertion_id": "jackson_announced_fan_requested_repertoire",
+      "statement": {
+        "subject": {
+          "external_id": "person:michael-jackson"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Le 5 mars 2009, lors de l’annonce de ses concerts londoniens, Jackson a dit qu’il prévoyait d’interpréter les morceaux que ses fans souhaitaient entendre."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "2009-03-05",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "audience"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "repertoire"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:02b2a1682c337835773c4df7349b7f88d5f8deeb7eaf6e4d385d0fa58e6652de",
+            "source_type": "document",
+            "source_url": "https://www.theguardian.com/music/2009/mar/05/michael-jackson-london-o2-shows",
+            "title": "Rosie Swash, The Guardian — propos de Michael Jackson à l’O2"
+          }
+        }
+      ],
+      "assertion_id": "sha256:455ea4688676455ee9806e5daa9e9ca2ae1d3ae8942a7b53baee36c8bf70f197"
+    },
+    {
+      "source_assertion_id": "jackson_dance_responds_to_rhythm",
+      "statement": {
+        "subject": {
+          "external_id": "person:michael-jackson"
+        },
+        "predicate": {
+          "external_id": "ame-artificielle:public-knowledge:public_statement"
+        },
+        "object": {
+          "kind": "string",
+          "value": "Interrogé par Oprah Winfrey sur un geste de scène, Jackson a expliqué que son mouvement répondait à la musique et à son rythme."
+        },
+        "qualifiers": [
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:publication-date"
+            },
+            "object": {
+              "kind": "time",
+              "value": {
+                "iso8601": "1993-02-11",
+                "precision": "day"
+              }
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "dance"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "movement"
+            }
+          },
+          {
+            "predicate": {
+              "external_id": "ame-artificielle:public-knowledge:topic"
+            },
+            "object": {
+              "kind": "string",
+              "value": "stagecraft"
+            }
+          }
+        ]
+      },
+      "assertion_status": "sourced",
+      "certainty_level": "unknown",
+      "scope": {
+        "domain": "culture",
+        "subdomain": "public-persona-knowledge"
+      },
+      "evidence_refs": [
+        {
+          "source_ref": {
+            "source_id": "source:ame-artificielle:40812953771eb4ad1a94bee8ed35303557f5e62cc99293df87b0938eb0e41bd0",
+            "source_type": "document",
+            "source_url": "https://www.washingtonpost.com/archive/lifestyle/1993/02/11/a-night-in-neverland-with-the-president-and-the-king-of-pop/333a8367-bb89-47b8-a235-b520d5b66f05/",
+            "title": "Tom Shales, The Washington Post — propos de Michael Jackson dans son entretien avec Oprah Winfrey"
+          }
+        }
+      ],
+      "assertion_id": "sha256:7d5003a8f632f7b3ccbbaed31e12ba757da721be6098485c2d17ab198b5f2146"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "provenance:source:ame-artificielle:02b2a1682c337835773c4df7349b7f88d5f8deeb7eaf6e4d385d0fa58e6652de",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:02b2a1682c337835773c4df7349b7f88d5f8deeb7eaf6e4d385d0fa58e6652de",
+        "source_type": "document",
+        "source_url": "https://www.theguardian.com/music/2009/mar/05/michael-jackson-london-o2-shows",
+        "title": "Rosie Swash, The Guardian — propos de Michael Jackson à l’O2"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    },
+    {
+      "provenance_id": "provenance:source:ame-artificielle:40812953771eb4ad1a94bee8ed35303557f5e62cc99293df87b0938eb0e41bd0",
+      "event_type": "created",
+      "created_at": "2026-12-31T02:06:24Z",
+      "source_ref": {
+        "source_id": "source:ame-artificielle:40812953771eb4ad1a94bee8ed35303557f5e62cc99293df87b0938eb0e41bd0",
+        "source_type": "document",
+        "source_url": "https://www.washingtonpost.com/archive/lifestyle/1993/02/11/a-night-in-neverland-with-the-president-and-the-king-of-pop/333a8367-bb89-47b8-a235-b520d5b66f05/",
+        "title": "Tom Shales, The Washington Post — propos de Michael Jackson dans son entretien avec Oprah Winfrey"
+      },
+      "notes": "Source reference supplied for this editorial version. Retrieval time is unspecified."
+    }
+  ],
+  "extensions": {
+    "ame-artificielle:public-knowledge": {
+      "version": "1",
+      "person_id": "person:michael-jackson",
+      "cutoff": "2009-05-31"
+    }
+  },
+  "state_id": "sha256:69463dd211e66e0eaa39f2bc03ed29cff82ab090cc0c1a27f388e6cee8ba3c95",
+  "content_hash": {
+    "alg": "sha256",
+    "value": "69463dd211e66e0eaa39f2bc03ed29cff82ab090cc0c1a27f388e6cee8ba3c95"
+  }
+}

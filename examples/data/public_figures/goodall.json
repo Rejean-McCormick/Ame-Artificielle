@@ -1,0 +1,111 @@
+{
+  "person_id": "person:jane-goodall",
+  "name": "Jane Goodall",
+  "knowledge_cutoff": "2020-02-26",
+  "corpus_created_at": "2026-12-31T02:04:37Z",
+  "observations": [
+    {
+      "id": "goodall_lafayette_2013_tacare",
+      "summary": "Lors d’une conférence au Lafayette College, Goodall décrit des membres de l’équipe de Tacare qui ont interrogé les habitants des villages autour de Gombe sur leurs besoins avant de définir les premières mesures.",
+      "source": {
+        "title": "Lafayette College — Conférence de Jane Goodall et séance de questions-réponses",
+        "url": "https://news.lafayette.edu/2013/05/08/transcript-of-jane-goodalls-speech-and-qa-session/",
+        "published_on": "2013-05-08"
+      }
+    },
+    {
+      "id": "goodall_time_2018_gombe",
+      "summary": "Dans un récit à la première personne, Goodall rapporte que les chimpanzés fuyaient d’abord à son approche. Après qu’ils se furent habitués à sa présence, elle a observé la fabrication et l’usage d’outils pour extraire des termites.",
+      "source": {
+        "title": "TIME — Récit de Jane Goodall sur son travail de terrain",
+        "url": "https://time.com/5192249/jane-goodall-sexism-gender-equality-documentary/",
+        "published_on": "2018-03-09"
+      }
+    },
+    {
+      "id": "goodall_time_2019_roots_shoots",
+      "summary": "Dans sa tribune sur le climat, Goodall décrit la création de Roots & Shoots et précise que les jeunes participants choisissent leurs projets.",
+      "source": {
+        "title": "TIME — Tribune de Jane Goodall sur le climat et la conservation",
+        "url": "https://time.com/5669043/jane-goodall-climate-change/",
+        "published_on": "2019-09-12"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "goodall_tacare_village_priorities",
+      "statement": "Goodall présente Tacare comme une démarche de conservation autour de Gombe qui a commencé par écouter les priorités des villages en matière d’alimentation, de santé et d’éducation.",
+      "topics": ["conservation", "community_conservation", "gombe"],
+      "source": {
+        "title": "Lafayette College — Conférence de Jane Goodall et séance de questions-réponses",
+        "url": "https://news.lafayette.edu/2013/05/08/transcript-of-jane-goodalls-speech-and-qa-session/",
+        "published_on": "2013-05-08"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "goodall_chimpanzee_tool_observation",
+      "statement": "Goodall relate qu’à Gombe, une fois les chimpanzés habitués à sa présence, elle en a vu fabriquer et utiliser des outils pour prélever des termites.",
+      "topics": ["field_observation", "primatology", "gombe"],
+      "source": {
+        "title": "TIME — Récit de Jane Goodall sur son travail de terrain",
+        "url": "https://time.com/5192249/jane-goodall-sexism-gender-equality-documentary/",
+        "published_on": "2018-03-09"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "goodall_youth_choose_projects",
+      "statement": "Goodall indique que Roots & Shoots permet aux jeunes de choisir des projets qui bénéficient aux animaux, aux populations et à l’environnement.",
+      "topics": ["youth_participation", "environmental_education"],
+      "source": {
+        "title": "TIME — Tribune de Jane Goodall sur le climat et la conservation",
+        "url": "https://time.com/5669043/jane-goodall-climate-change/",
+        "published_on": "2019-09-12"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "cambridge_zero_film_2020",
+      "statement": "L’Université de Cambridge présente un film où interviennent Jane Goodall, David Attenborough et des chercheurs de l’université au sujet de l’urgence climatique et des pistes vers le zéro carbone.",
+      "topics": ["conservation", "climate", "cambridge_zero"],
+      "source": {
+        "title": "Université de Cambridge — The climate crisis: towards zero carbon",
+        "url": "https://www.cam.ac.uk/research/news/the-climate-crisis-towards-zero-carbon",
+        "published_on": "2020-02-26"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "goodall_include_local_partners",
+      "label": "Associer les habitants au choix des mesures qui protègent les habitats et répondent aux besoins locaux",
+      "level": 4,
+      "tendency": "include_local_conservation_partners",
+      "agenda": "conservation",
+      "knowledge_id": "goodall_tacare_village_priorities",
+      "observation_ids": ["goodall_lafayette_2013_tacare"],
+      "supporting_knowledge_ids": ["cambridge_zero_film_2020"]
+    },
+    {
+      "id": "goodall_check_field_observations",
+      "label": "Fonder l’interprétation des comportements sur l’observation suivie des animaux sur le terrain",
+      "level": 2,
+      "tendency": "ground_conservation_in_field_observations",
+      "agenda": "field_observation",
+      "knowledge_id": "goodall_chimpanzee_tool_observation",
+      "observation_ids": ["goodall_time_2018_gombe"]
+    },
+    {
+      "id": "goodall_invite_youth_initiative",
+      "label": "Inviter les jeunes à choisir les projets environnementaux auxquels ils souhaitent contribuer",
+      "level": 4,
+      "tendency": "support_youth_led_projects",
+      "agenda": "youth_participation",
+      "knowledge_id": "goodall_youth_choose_projects",
+      "observation_ids": ["goodall_time_2019_roots_shoots"]
+    }
+  ]
+}

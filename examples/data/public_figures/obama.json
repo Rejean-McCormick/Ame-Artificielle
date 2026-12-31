@@ -1,0 +1,102 @@
+{
+  "person_id": "person:barack-obama",
+  "name": "Barack Obama",
+  "knowledge_cutoff": "2015-09-28",
+  "corpus_created_at": "2026-12-31T01:52:59Z",
+  "observations": [
+    {
+      "id": "obama_unga_2015_transition",
+      "summary": "Dans son allocution à l’ONU, Obama distingue la lutte contre l’organisation État islamique de la construction d’un règlement politique en Syrie.",
+      "source": {
+        "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies",
+        "url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+        "published_on": "2015-09-28"
+      }
+    },
+    {
+      "id": "obama_unga_2015_dialogue",
+      "summary": "Dans le passage sur la Syrie, Obama nomme la Russie et l’Iran parmi les interlocuteurs avec lesquels les États-Unis se disent disposés à travailler.",
+      "source": {
+        "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies",
+        "url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+        "published_on": "2015-09-28"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "obama_inclusive_transition",
+      "statement": "Obama préconise pour la Syrie une transition organisée vers une direction sans Bachar al-Assad et un gouvernement inclusif.",
+      "topics": [
+        "syria",
+        "political_transition",
+        "assad"
+      ],
+      "source": {
+        "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies",
+        "url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+        "published_on": "2015-09-28"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "obama_cooperation_offer",
+      "statement": "Obama indique que les États-Unis sont prêts à travailler avec la Russie et l’Iran pour chercher un règlement du conflit syrien.",
+      "topics": [
+        "syria",
+        "deescalation",
+        "diplomacy",
+        "russia",
+        "iran"
+      ],
+      "source": {
+        "title": "Maison-Blanche — Allocution de Barack Obama à l’Assemblée générale des Nations Unies",
+        "url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/28/remarks-president-obama-united-nations-general-assembly",
+        "published_on": "2015-09-28"
+      },
+      "status": "public_statement"
+    },
+    {
+      "id": "unsc_2118_geneva",
+      "statement": "La résolution 2118 du Conseil de sécurité appelle à une conférence internationale sur la Syrie pour mettre en œuvre le communiqué de Genève.",
+      "topics": [
+        "syria",
+        "deescalation"
+      ],
+      "source": {
+        "title": "Nations Unies, résolution 2118 (2013) du Conseil de sécurité, paragraphe 17",
+        "url": "https://mandates.un.org/mandate/S/RES/2118%282013%29",
+        "published_on": "2013-09-27"
+      },
+      "status": "public_record"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "obama_frame_transition",
+      "label": "Présenter la transition politique et l’inclusion comme conditions d’un règlement",
+      "level": 1,
+      "tendency": "propose_political_transition",
+      "agenda": "syria",
+      "knowledge_id": "obama_inclusive_transition",
+      "observation_ids": [
+        "obama_unga_2015_transition"
+      ]
+    },
+    {
+      "id": "obama_open_dialogue",
+      "label": "Ouvrir une discussion diplomatique avec les autres parties prenantes",
+      "level": 4,
+      "tendency": "explore_diplomatic_cooperation",
+      "agenda": "deescalation",
+      "knowledge_id": "obama_cooperation_offer",
+      "observation_ids": [
+        "obama_unga_2015_dialogue"
+      ],
+      "reply_to": "include_syrian_authorities",
+      "supporting_knowledge_ids": [
+        "unsc_2118_geneva"
+      ]
+    }
+  ]
+}
